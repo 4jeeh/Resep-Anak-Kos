@@ -12,6 +12,10 @@ RUN npm install
 # Copy the rest of the application files
 COPY . .
 
+ARG VITE_GEMINI_API_KEY
+
+ENV VITE_GEMINI_API_KEY=$VITE_GEMINI_API_KEY
+
 # Build the Vite application
 RUN npm run build
 
