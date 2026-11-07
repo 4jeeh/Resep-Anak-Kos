@@ -1,7 +1,14 @@
 {
-  "name": "event-google",
-  "private": true,
-  "version": "0.0.0",
+  "name": "dorm-chef",
+  "private": false,
+  "version": "1.0.0",
+  "description": "Dorm Chef (Resep Anak Kos) — Realistic Regional AI & Zero-Cost Survival Recipe Assistant for Boarding House & College Dorm Students.",
+  "author": "Jiddan Ibnu Ali (https://github.com/4jeeh)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/4jeeh/Resep-Anak-Kos.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

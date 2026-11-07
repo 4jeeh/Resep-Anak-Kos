@@ -3,20 +3,16 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-# Copy package.json and package-lock.json (if available)
+# Copy package.json and package-lock.json
 COPY package*.json ./
 
-# Install dependencies securely
-RUN npm install
+# Install dependencies deterministically
+RUN npm ci
 
 # Copy the rest of the application files
 COPY . .
 
-ARG VITE_GEMINI_API_KEY
-
-ENV VITE_GEMINI_API_KEY=$VITE_GEMINI_API_KEY
-
-# Build the Vite application
+# Build the Vite application (Zero client-side API keys baked into bundle)
 RUN npm run build
 
 # Stage 2: Serve the application with Nginx
