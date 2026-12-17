@@ -143,8 +143,7 @@ Resep-Anak-Kos/
 ├── api/
 │   └── chef.js                      # Serverless gateway (Gemini 2.5 Flash, rate limit, fallback)
 ├── public/
-│   ├── favicon.svg
-│   └── icons.svg
+│   └── favicon.svg
 ├── src/
 │   ├── components/
 │   │   ├── common/

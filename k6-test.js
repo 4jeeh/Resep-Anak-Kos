@@ -26,8 +26,8 @@ export const options = {
 };
 
 export default function () {
-  // Ganti URL ini kalau port "npm run preview" kamu beda (misal 5173 atau 4173)
-  const url = 'http://192.168.100.175:4173/';
+  // Ganti lewat env TARGET_URL atau pakai default localhost dari "npm run preview"
+  const url = __ENV.TARGET_URL || 'http://127.0.0.1:4173/';
   
   const res = http.get(url);
   
