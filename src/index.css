@@ -40,7 +40,7 @@
   }
 }
 
-/* Native <dialog> scroll containment and backdrop styling (modern-web-guidance) */
+/* Native <dialog> scroll containment and backdrop styling */
 dialog:modal {
   overscroll-behavior: contain;
 }

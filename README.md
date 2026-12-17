@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/favicon.svg" width="64" alt="Dorm Chef icon" />
+
 <h1>Dorm Chef (Resep Anak Kos)</h1>
 
 <p>
