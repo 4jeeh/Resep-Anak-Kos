@@ -2,7 +2,7 @@
   "name": "dorm-chef",
   "private": false,
   "version": "1.0.0",
-  "description": "Dorm Chef (Resep Anak Kos) — Realistic Regional AI & Zero-Cost Survival Recipe Assistant for Boarding House & College Dorm Students.",
+  "description": "Resep Anak Kos — perbandingan biaya makan dan resep luring untuk anak kos.",
   "author": "Jiddan Ibnu Ali (https://github.com/4jeeh)",
   "license": "MIT",
   "repository": {
@@ -13,28 +13,32 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "lint": "eslint . --max-warnings=0",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "postbuild": "node scripts/offline.js",
+    "test:smoke": "node scripts/smoke.js"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
     "lucide-react": "^1.14.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "autoprefixer": "^10.5.0",
-    "esbuild": "^0.28.0",
     "eslint": "^10.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
     "postcss": "^8.5.14",
     "tailwindcss": "^3.4.19",
-    "vite": "^8.0.10"
+    "vite": "^8.0.10",
+    "playwright": "^1.66.0",
+    "axe-core": "^4.14.1"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }

@@ -8,17 +8,17 @@ export default defineConfig([
   globalIgnores(['dist', 'k6-test.js']),
   {
     files: ['**/*.{js,jsx}'],
-    extends: [
-      js.configs.recommended,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
-    ],
+    extends: [js.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
+    rules: {
+      'no-console': 'error',
+      'no-empty': 'error'
+    },
     languageOptions: {
       globals: {
         ...globals.browser,
-        ...globals.node,
+        ...globals.node
       },
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-  },
+      parserOptions: { ecmaFeatures: { jsx: true } }
+    }
+  }
 ])

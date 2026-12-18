@@ -5,7 +5,6 @@
       "name": "Jogja / Solo / Jateng",
       "nameEn": "Yogyakarta / Solo / Central Java",
       "shortName": "Jogja / Solo",
-      "flag": "🇮🇩",
       "country": "ID",
       "currency": "IDR",
       "currencySymbol": "Rp",
@@ -13,10 +12,6 @@
       "maxBudget": 50000,
       "stepBudget": 1000,
       "defaultBudget": 12000,
-      "costIndexLabel": "Surga Anak Kos (Mulai Rp 6.000/porsi)",
-      "costIndexLabelEn": "Student Haven (From Rp 6,000/meal)",
-      "description": "Pusat Warmindo/Burjo, Angkringan, dan Nasi Rames kampus dengan harga paling ramah kantong mahasiswa.",
-      "descriptionEn": "Home of Warmindo noodle stalls, Angkringan, and ultra-affordable campus rice stalls.",
       "benchmarks": {
         "noodlePack": 3500,
         "eggSingle": 2000,
@@ -25,93 +20,129 @@
         "ricePortion": 3000,
         "streetMealMin": 7000
       },
-      "streetFoodOptions": [
+      "buy": [
         {
-          "minPrice": 5000,
-          "maxPrice": 8000,
-          "title": "Nasi Kucing Angkringan + Gorengan + Es Teh",
-          "titleEn": "Angkringan Mini Rice Pack + Fritters + Iced Tea",
-          "place": "Angkringan Pinggir Jalan / Kampus",
-          "breakdown": "1 Nasi Kucing Teri/Oseng (Rp 3.000) + 2 Gorengan Tempe Mendoan (Rp 2.000) + Es Teh Manis (Rp 2.000) = Rp 7.000",
-          "breakdownEn": "1 Teri Rice Pack (Rp 3,000) + 2 Tempe Fritters (Rp 2,000) + Sweet Iced Tea (Rp 2,000) = Rp 7,000"
+          "id": "jogja_solo-angkringan",
+          "title": "Nasi kucing + gorengan + es teh",
+          "titleEn": "Anchovy rice + fritters + iced tea",
+          "place": "Angkringan",
+          "placeEn": "Street stall",
+          "items": [
+            { "id": "jogja_solo-angkringan-0", "name": "1 bungkus nasi kucing teri", "nameEn": "1 anchovy rice parcel", "price": 3000 },
+            { "id": "jogja_solo-angkringan-1", "name": "2 tempe mendoan", "nameEn": "2 tempeh fritters", "price": 2000 },
+            { "id": "jogja_solo-angkringan-2", "name": "Es teh", "nameEn": "Iced tea", "price": 2000 }
+          ]
         },
         {
-          "minPrice": 8001,
-          "maxPrice": 12000,
-          "title": "Nasi Telur Orak-Arik / Sayur Rames Burjo",
-          "titleEn": "Warmindo Scrambled Egg Rice & Veggies",
-          "place": "Warmindo / Burjo Sekitar Kos",
-          "breakdown": "Nasi Telur Orak-Arik Sayur (Rp 9.000) + Es Teh Jumbo (Rp 2.500) = Rp 11.500",
-          "breakdownEn": "Scrambled Egg Rice with Veggies (Rp 9,000) + Iced Tea (Rp 2,500) = Rp 11,500"
+          "id": "jogja_solo-orak-arik",
+          "title": "Nasi telur sayur + es teh",
+          "titleEn": "Egg and vegetable rice + iced tea",
+          "place": "Burjo",
+          "placeEn": "Rice stall",
+          "items": [
+            { "id": "jogja_solo-orak-arik-0", "name": "Nasi telur orak-arik sayur", "nameEn": "Rice with scrambled eggs and vegetables", "price": 9000 },
+            { "id": "jogja_solo-orak-arik-1", "name": "Es teh jumbo", "nameEn": "Large iced tea", "price": 2500 }
+          ]
         },
         {
-          "minPrice": 12001,
-          "maxPrice": 16000,
-          "title": "Nasi Magelangan + Telur Ceplok + Es Teh",
-          "titleEn": "Nasi Magelangan (Fried Rice + Noodle Mix) + Egg",
-          "place": "Warmindo / Burjo Andalan",
-          "breakdown": "Nasi Magelangan Porsi Kuli pakai Telur (Rp 12.000) + Es Teh (Rp 2.000) = Rp 14.000",
-          "breakdownEn": "Hearty Nasi Magelangan with Egg (Rp 12,000) + Iced Tea (Rp 2,000) = Rp 14,000"
+          "id": "jogja_solo-magelangan",
+          "title": "Nasi magelangan + es teh",
+          "titleEn": "Fried rice and noodles + tea",
+          "place": "Warmindo",
+          "placeEn": "Noodle stall",
+          "items": [
+            { "id": "jogja_solo-magelangan-0", "name": "Nasi magelangan + telur ceplok", "nameEn": "Fried rice and noodles with a fried egg", "price": 12000 },
+            { "id": "jogja_solo-magelangan-1", "name": "Es teh", "nameEn": "Iced tea", "price": 2000 }
+          ]
         },
         {
-          "minPrice": 16001,
-          "maxPrice": 25000,
-          "title": "Ayam Geprek Kampus Ambil Nasi Sepuasnya",
-          "titleEn": "Campus Crispy Smashed Chicken (Free-Flow Rice)",
-          "place": "Warung Ayam Geprek Mahasiswa",
-          "breakdown": "Paket Ayam Geprek Sambal Bawang + Nasi Sepuasnya + Kuah Tongseng + Es Teh = Rp 16.000",
-          "breakdownEn": "Crispy Chicken Geprek + Unlimited Rice + Soup + Iced Tea = Rp 16,000"
+          "id": "jogja_solo-geprek",
+          "title": "Nasi ayam geprek",
+          "titleEn": "Rice with smashed fried chicken",
+          "place": "Warung ayam geprek",
+          "placeEn": "Chicken stall",
+          "items": [
+            { "id": "jogja_solo-geprek-0", "name": "Nasi, ayam geprek, kuah tongseng dan es teh", "nameEn": "Rice, smashed fried chicken, broth and iced tea", "price": 16000 }
+          ]
         },
         {
-          "minPrice": 25001,
-          "maxPrice": 50000,
-          "title": "Gudeg Koyor / Sate Ayam + Stok Lauk Malam",
-          "titleEn": "Gudeg Chicken / Satay + Extra Dinner Side Dish",
-          "place": "Warung Makan Lesehan / Penyetan",
-          "breakdown": "Nasi Ayam Bakar/Gudeg Telur (Rp 18.000) + Es Jeruk (Rp 4.000) + Bungkus Tempe Goreng buat malam (Rp 3.000) = Rp 25.000",
-          "breakdownEn": "Grilled Chicken/Gudeg Rice (Rp 18,000) + Fresh Orange (Rp 4,000) + Extra Tempeh for dinner (Rp 3,000) = Rp 25,000"
+          "id": "jogja_solo-gudeg",
+          "title": "Gudeg telur + tempe",
+          "titleEn": "Jackfruit stew, egg + tempeh",
+          "place": "Warung gudeg",
+          "placeEn": "Gudeg stall",
+          "items": [
+            { "id": "jogja_solo-gudeg-0", "name": "Nasi gudeg telur", "nameEn": "Rice with jackfruit stew and egg", "price": 18000 },
+            { "id": "jogja_solo-gudeg-1", "name": "Es jeruk", "nameEn": "Iced orange juice", "price": 4000 },
+            { "id": "jogja_solo-gudeg-2", "name": "Tempe goreng bungkus", "nameEn": "Fried tempeh to go", "price": 3000 }
+          ]
         }
       ],
-      "cookOptions": [
+      "cook": [
         {
-          "minPrice": 5000,
-          "maxPrice": 8000,
-          "title": "Mie Dok-Dok Telur Kuah Kental",
-          "titleEn": "Thick Broth Egg Instant Noodle (Burjo Style)",
-          "ingredientsBreakdown": "1 bks Mie Instan (Rp 3.500) + 1 butir Telur eceran warung (Rp 2.000) + Cabai rawit warung (Rp 500) = Rp 6.000",
-          "ingredientsBreakdownEn": "1 Instant Noodle (Rp 3,500) + 1 Egg (Rp 2,000) + Bird's Eye Chili (Rp 500) = Rp 6,000",
-          "stepsSummary": "Rebus mie setengah matang, kocok telur langsung ke kuah mendidih bersama bumbu dan cabai iris hingga kuah kental gurih.",
-          "stepsSummaryEn": "Boil noodles halfway, stir egg directly into boiling broth with seasoning and sliced chili until rich and thick."
+          "id": "jogja_solo-dok-dok",
+          "title": "Mi dok-dok telur",
+          "titleEn": "Egg drop noodles",
+          "items": [
+            { "id": "noodle-1", "name": "1 bungkus mi instan", "nameEn": "1 pack of instant noodles", "price": 3500 },
+            { "id": "egg-1", "name": "1 butir telur", "nameEn": "1 egg", "price": 2000 },
+            { "id": "chili", "name": "Cabai rawit", "nameEn": "Bird’s eye chilies", "price": 500 }
+          ],
+          "steps": [
+            { "text": "Iris cabai, kocok telur dan didihkan 300 ml air.", "textEn": "Slice the chilies, beat the egg and bring 300 ml water to a boil." },
+            { "text": "Masukkan mi dan cabai ke air mendidih. Aduk sampai mi mulai lunak.", "textEn": "Add the noodles and chilies. Stir until the noodles start to soften.", "seconds": 120 },
+            { "text": "Tuang telur kocok sambil diaduk. Masak sampai telur matang, lalu masukkan bumbu mi.", "textEn": "Stir in the beaten egg. Cook until fully set, then add the noodle seasoning.", "seconds": 60 }
+          ]
         },
         {
-          "minPrice": 8001,
-          "maxPrice": 12000,
-          "title": "Mie Nyemek Telur Sawi Hijau + Kerupuk",
-          "titleEn": "Javanese Mie Nyemek with Egg, Greens & Crackers",
-          "ingredientsBreakdown": "1 Indomie Goreng (Rp 3.500) + 1 Telur (Rp 2.000) + Sawi Hijau eceran (Rp 1.500) + Kerupuk warung (Rp 1.000) = Rp 8.000",
-          "ingredientsBreakdownEn": "1 Indomie Goreng (Rp 3,500) + 1 Egg (Rp 2,000) + Mustard Greens (Rp 1,500) + Crackers (Rp 1,000) = Rp 8,000",
-          "stepsSummary": "Masak mie dengan sedikit kuah (nyemek), masukkan telur, sawi, bumbu, dan sedikit kecap manis.",
-          "stepsSummaryEn": "Simmer noodles in a small amount of water, add egg, greens, seasoning, and sweet soy sauce."
+          "id": "jogja_solo-nyemek",
+          "title": "Mi nyemek + kerupuk",
+          "titleEn": "Saucy noodles + crackers",
+          "items": [
+            { "id": "noodle-1", "name": "1 bungkus mi instan", "nameEn": "1 pack of instant noodles", "price": 3500 },
+            { "id": "egg-1", "name": "1 butir telur", "nameEn": "1 egg", "price": 2000 },
+            { "id": "greens-1", "name": "1 ikat kecil sawi hijau", "nameEn": "1 small bunch of mustard greens", "price": 1500 },
+            { "id": "crackers-1", "name": "1 bungkus kerupuk", "nameEn": "1 bag of crackers", "price": 1000 }
+          ],
+          "steps": [
+            { "text": "Cuci dan potong sawi. Didihkan 200 ml air di panci kecil.", "textEn": "Wash and chop the greens. Bring 200 ml water to a boil in a small pot." },
+            { "text": "Rebus mi dan batang sawi sampai mi terurai. Sisakan sedikit kuah.", "textEn": "Boil the noodles and stems until the noodles separate. Keep a little broth.", "seconds": 120 },
+            { "text": "Masukkan telur dan daun sawi. Aduk hingga telur matang dan kuah mengental.", "textEn": "Stir in the egg and leaves. Cook until the egg sets and the sauce thickens.", "seconds": 120 },
+            { "text": "Matikan api. Aduk bumbu mi hingga rata dan sajikan dengan kerupuk.", "textEn": "Turn off the heat. Mix in the seasoning and serve with crackers." }
+          ]
         },
         {
-          "minPrice": 12001,
-          "maxPrice": 18000,
-          "title": "Oseng Tempe Tahu Kecap Pedas (Bisa Buat 2x Makan)",
-          "titleEn": "Spicy Sweet Soy Tempeh & Tofu Stir-Fry (2 Servings)",
-          "ingredientsBreakdown": "1 papan Tempe (Rp 3.000) + 3 Tahu putih (Rp 3.000) + 2 Telur (Rp 4.000) + Kecap saset & Bawang cabai (Rp 2.500) = Rp 12.500",
-          "ingredientsBreakdownEn": "1 Tempeh block (Rp 3,000) + 3 Tofu pieces (Rp 3,000) + 2 Eggs (Rp 4,000) + Soy sauce & aromatics (Rp 2,500) = Rp 12,500",
-          "stepsSummary": "Potong dadu tahu tempe, goreng setengah kering, tumis bawang cabai, beri kecap manis dan air sedikit. Cukup untuk makan siang & malam!",
-          "stepsSummaryEn": "Dice and pan-fry tofu and tempeh, stir-fry with garlic, chili, and sweet soy sauce. Covers both lunch and dinner!"
+          "id": "jogja_solo-oseng",
+          "title": "Oseng tempe tahu kecap",
+          "titleEn": "Tempeh and tofu in sweet soy",
+          "items": [
+            { "id": "tempeh-1", "name": "1 papan tempe", "nameEn": "1 block of tempeh", "price": 3000 },
+            { "id": "tofu-3", "name": "3 potong tahu putih", "nameEn": "3 pieces of tofu", "price": 3000 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 4000 },
+            { "id": "soy-chili", "name": "Kecap, bawang dan cabai", "nameEn": "Sweet soy sauce, shallots and chilies", "price": 2500 }
+          ],
+          "steps": [
+            { "text": "Potong dadu tahu dan tempe. Iris bawang dan cabai.", "textEn": "Dice the tofu and tempeh. Slice the shallots and chilies." },
+            { "text": "Panggang tempe dan tahu di wajan antilengket. Balik sampai kecokelatan.", "textEn": "Toast the tempeh and tofu in a nonstick pan, turning until golden.", "seconds": 300 },
+            { "text": "Masukkan bawang dan cabai, lalu orak-arik telur sampai matang.", "textEn": "Add the shallots and chilies, then scramble the eggs until fully set.", "seconds": 180 },
+            { "text": "Tambahkan kecap dan sedikit air. Aduk sampai bumbu meresap.", "textEn": "Add sweet soy sauce and a splash of water. Stir until coated.", "seconds": 120 }
+          ]
         },
         {
-          "minPrice": 18001,
-          "maxPrice": 50000,
-          "title": "Paket Stok Lauk Kos 2 Hari: Ayam Suwir Pedas & Sayur Sop",
-          "titleEn": "2-Day Dorm Meal Prep: Spicy Shredded Chicken & Veggie Soup",
-          "ingredientsBreakdown": "1/4 kg Dada Ayam (Rp 9.500) + Paket Sayur Sop warung (Rp 3.500) + 2 Telur (Rp 4.000) + Bumbu racik (Rp 2.500) = Rp 19.500",
-          "ingredientsBreakdownEn": "250g Chicken Breast (Rp 9,500) + Soup Veggie Pack (Rp 3,500) + 2 Eggs (Rp 4,000) + Spice pack (Rp 2,500) = Rp 19,500",
-          "stepsSummary": "Rebus ayam, air kaldunya buat sayur sop segar, daging ayamnya disuwir tumis pedas. Aman buat 3–4 kali makan!",
-          "stepsSummaryEn": "Boil chicken to make fresh veggie soup from the broth, then shred and stir-fry the meat with chili. Lasts 3–4 meals!"
+          "id": "jogja_solo-sup-ayam",
+          "title": "Sup ayam suwir dan telur",
+          "titleEn": "Shredded chicken and egg soup",
+          "items": [
+            { "id": "chicken-250", "name": "250 g dada ayam", "nameEn": "250 g chicken breast", "price": 9500 },
+            { "id": "soup-veggies", "name": "1 bungkus sayuran sup", "nameEn": "1 pack of soup vegetables", "price": 3500 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 4000 },
+            { "id": "soup-mix", "name": "1 saset bumbu sup", "nameEn": "1 sachet of soup seasoning", "price": 2500 }
+          ],
+          "steps": [
+            { "text": "Potong sayuran. Rebus ayam dalam 600 ml air hingga matang sampai bagian tengah.", "textEn": "Chop the vegetables. Simmer the chicken in 600 ml water until fully cooked through." },
+            { "text": "Angkat dan suwir ayam. Rebus sayur dan bumbu sup dalam kaldu hingga empuk.", "textEn": "Remove and shred the chicken. Simmer the vegetables and seasoning in the broth until tender.", "seconds": 480 },
+            { "text": "Masukkan lagi ayam. Tuang telur kocok sambil mengaduk sampai telur matang.", "textEn": "Return the chicken and stir in the beaten eggs. Cook until the eggs are fully set.", "seconds": 120 }
+          ]
         }
       ]
     },
@@ -120,7 +151,6 @@
       "name": "Jabodetabek (Jakarta, Depok, Tangsel, Bekasi, Bogor)",
       "nameEn": "Greater Jakarta (Jabodetabek)",
       "shortName": "Jabodetabek",
-      "flag": "🇮🇩",
       "country": "ID",
       "currency": "IDR",
       "currencySymbol": "Rp",
@@ -128,86 +158,109 @@
       "maxBudget": 50000,
       "stepBudget": 1000,
       "defaultBudget": 15000,
-      "costIndexLabel": "Standar Ibukota (Mulai Rp 10.000/porsi)",
-      "costIndexLabelEn": "Capital Standard (From Rp 10,000/meal)",
-      "description": "Andalan Warteg Bahari, Nasi Uduk tenda, dan belanja eceran warung sayur keliling.",
-      "descriptionEn": "Powered by Warteg stalls, street-side Nasi Uduk, and neighborhood grocery carts.",
       "benchmarks": {
         "noodlePack": 3500,
         "eggSingle": 2500,
         "tempehBlock": 4000,
         "greensBunch": 2500,
         "ricePortion": 5000,
-        "streetMealMin": 10000
+        "streetMealMin": 9000
       },
-      "streetFoodOptions": [
+      "buy": [
         {
-          "minPrice": 5000,
-          "maxPrice": 10000,
-          "title": "Nasi Uduk Pagi/Malam + Bihun + Gorengan Bakwan",
-          "titleEn": "Street Nasi Uduk (Coconut Rice) + Vermicelli + Fritters",
-          "place": "Warung Nasi Uduk Tenda / Gang Kos",
-          "breakdown": "Nasi Uduk + Bihun + Sambal Kacang (Rp 6.000) + 2 Gorengan Tempe/Bakwan (Rp 3.000) + Air Putih Kos = Rp 9.000",
-          "breakdownEn": "Coconut Rice + Vermicelli + Peanut Sambal (Rp 6,000) + 2 Fritters (Rp 3,000) = Rp 9,000"
+          "id": "jabodetabek-uduk",
+          "title": "Nasi uduk + bakwan",
+          "titleEn": "Coconut rice + fritters",
+          "place": "Warung nasi uduk",
+          "placeEn": "Breakfast stall",
+          "items": [
+            { "id": "jabodetabek-uduk-0", "name": "Nasi uduk, bihun dan sambal kacang", "nameEn": "Coconut rice, rice noodles and peanut sauce", "price": 6000 },
+            { "id": "jabodetabek-uduk-1", "name": "2 bakwan sayur", "nameEn": "2 vegetable fritters", "price": 3000 }
+          ]
         },
         {
-          "minPrice": 10001,
-          "maxPrice": 15000,
-          "title": "Paket Hemat Warteg: Nasi + Telur Dadar/Balado + Sayur + Kuah",
-          "titleEn": "Warteg Saver Combo: Rice + Omelet/Balado Egg + Veggies",
-          "place": "Warteg Bahari / Kharisma Sekitar Kos",
-          "breakdown": "Nasi Putih (Rp 5.000) + Telur Dadar/Balado (Rp 5.000) + Sayur Tauge/Kangkung (Rp 3.000) + Sambal & Kuah Gratis + Es Teh Tawar (Rp 1.000) = Rp 14.000",
-          "breakdownEn": "Steamed Rice (Rp 5,000) + Padang Omelet (Rp 5,000) + Stir-fried Greens (Rp 3,000) + Free Broth & Sambal = Rp 13,000"
+          "id": "jabodetabek-warteg",
+          "title": "Nasi telur dadar + sayur",
+          "titleEn": "Rice, omelet + greens",
+          "place": "Warteg",
+          "placeEn": "Rice stall",
+          "items": [
+            { "id": "jabodetabek-warteg-0", "name": "Nasi putih", "nameEn": "Steamed rice", "price": 5000 },
+            { "id": "jabodetabek-warteg-1", "name": "Telur dadar", "nameEn": "Omelet", "price": 5000 },
+            { "id": "jabodetabek-warteg-2", "name": "Tumis kangkung", "nameEn": "Stir-fried water spinach", "price": 3000 },
+            { "id": "jabodetabek-warteg-3", "name": "Es teh tawar", "nameEn": "Unsweetened iced tea", "price": 1000 }
+          ]
         },
         {
-          "minPrice": 15001,
-          "maxPrice": 22000,
-          "title": "Warteg Lauk Ayam / Tongkol Balado + Sayur + Tempe Orek",
-          "titleEn": "Warteg Chicken or Spicy Tuna + Veggies + Sweet Tempeh",
-          "place": "Warteg / Warung Padang Paket Hemat",
-          "breakdown": "Nasi + Ayam Goreng/Tongkol (Rp 12.000) + Orek Tempe (Rp 3.000) + Sayur Sop (Rp 3.000) = Rp 18.000",
-          "breakdownEn": "Rice + Fried Chicken/Tuna (Rp 12,000) + Sweet Tempeh (Rp 3,000) + Veggie Soup (Rp 3,000) = Rp 18,000"
+          "id": "jabodetabek-orek",
+          "title": "Nasi ayam + orek tempe",
+          "titleEn": "Chicken rice + sweet tempeh",
+          "place": "Warteg",
+          "placeEn": "Rice stall",
+          "items": [
+            { "id": "jabodetabek-orek-0", "name": "Nasi ayam goreng", "nameEn": "Rice and fried chicken", "price": 12000 },
+            { "id": "jabodetabek-orek-1", "name": "Orek tempe", "nameEn": "Sweet tempeh", "price": 3000 },
+            { "id": "jabodetabek-orek-2", "name": "Sayur sop", "nameEn": "Vegetable soup", "price": 3000 }
+          ]
         },
         {
-          "minPrice": 22001,
-          "maxPrice": 50000,
-          "title": "Nasi Padang Paket Ayam/Rendang atau Pecel Lele Komplit",
-          "titleEn": "Padang Rice Box (Chicken/Beef) or Crispy Catfish Set",
-          "place": "RM Padang / Tenda Pecel Lele",
-          "breakdown": "Nasi Padang Ayam Pop/Rendang Bungkus Porsi Banyak (Rp 22.000) — nasi bungkus bisa dibagi buat 2x makan!",
-          "breakdownEn": "Takeout Nasi Padang (extra rice portion, Rp 22,000) — generous enough to split into 2 meals!"
+          "id": "jabodetabek-padang",
+          "title": "Nasi Padang rendang",
+          "titleEn": "Rendang rice",
+          "place": "Rumah makan Padang",
+          "placeEn": "Padang restaurant",
+          "items": [
+            { "id": "jabodetabek-padang-0", "name": "1 bungkus nasi rendang dan sayur", "nameEn": "1 portion of rice with beef rendang and vegetables", "price": 22000 }
+          ]
         }
       ],
-      "cookOptions": [
+      "cook": [
         {
-          "minPrice": 5000,
-          "maxPrice": 10000,
-          "title": "Omelet Mie (Martabak Mie Teflon) Padat Gizi",
-          "titleEn": "Crispy Noodle Omelet (Dorm Pizza)",
-          "ingredientsBreakdown": "1 bks Indomie Goreng (Rp 3.500) + 1 butir Telur warung (Rp 2.500) + Daun bawang Rp 1.000 = Rp 7.000",
-          "ingredientsBreakdownEn": "1 Indomie Goreng (Rp 3,500) + 1 Egg (Rp 2,500) + Scallions (Rp 1,000) = Rp 7,000",
-          "stepsSummary": "Rebus mie, tiriskan, kocok bareng telur, bumbu mie, dan irisan daun bawang. Goreng di teflon sampai garing di luar.",
-          "stepsSummaryEn": "Boil and drain noodles, mix with beaten egg, seasoning packets, and scallions. Pan-fry until golden and crispy."
+          "id": "jabodetabek-omelet-mi",
+          "title": "Martabak mi",
+          "titleEn": "Noodle omelet",
+          "items": [
+            { "id": "noodle-1", "name": "1 bungkus mi instan", "nameEn": "1 pack of instant noodles", "price": 3500 },
+            { "id": "egg-1", "name": "1 butir telur", "nameEn": "1 egg", "price": 2500 },
+            { "id": "scallion-1", "name": "1 batang daun bawang", "nameEn": "1 scallion", "price": 1000 }
+          ],
+          "steps": [
+            { "text": "Rebus mi sampai lentur lalu tiriskan. Iris daun bawang.", "textEn": "Boil the noodles until pliable, then drain. Slice the scallion.", "seconds": 120 },
+            { "text": "Kocok telur dengan bumbu mi dan daun bawang. Campurkan mi.", "textEn": "Beat the egg with the seasoning and scallion. Fold in the noodles." },
+            { "text": "Ratakan di wajan antilengket. Masak dengan api kecil, balik dan masak sampai telur matang.", "textEn": "Spread in a nonstick pan over low heat. Flip and cook until fully set.", "seconds": 240 }
+          ]
         },
         {
-          "minPrice": 10001,
-          "maxPrice": 15000,
-          "title": "Nasi Telur Pontianak + Tumis Kangkung Warung",
-          "titleEn": "Sunny-Side Garlic Soy Egg + Stir-Fried Morning Glory",
-          "ingredientsBreakdown": "2 butir Telur (Rp 5.000) + 1 ikat Kangkung (Rp 2.500) + Bawang putih & Kecap saset (Rp 2.500) = Rp 10.000",
-          "ingredientsBreakdownEn": "2 Eggs (Rp 5,000) + 1 bunch Water Spinach (Rp 2,500) + Garlic & Sweet Soy sachet (Rp 2,500) = Rp 10,000",
-          "stepsSummary": "Ceplok telur setengah matang disiram minyak bawang putih + kecap, ditemani tumis kangkung segar.",
-          "stepsSummaryEn": "Fry eggs sunny-side up drizzled with sizzling garlic soy oil, served alongside quick stir-fried water spinach."
+          "id": "jabodetabek-kangkung",
+          "title": "Telur kecap + kangkung",
+          "titleEn": "Soy eggs and water spinach",
+          "items": [
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 5000 },
+            { "id": "kangkung", "name": "1 ikat kangkung", "nameEn": "1 bunch of water spinach", "price": 2500 },
+            { "id": "garlic-soy", "name": "Bawang putih dan kecap", "nameEn": "Garlic and sweet soy sauce", "price": 2500 }
+          ],
+          "steps": [
+            { "text": "Cuci dan petik kangkung. Cincang bawang putih.", "textEn": "Wash and trim the water spinach. Mince the garlic." },
+            { "text": "Ceplok telur di wajan antilengket, tutup dan masak hingga matang. Sisihkan.", "textEn": "Crack the eggs into a nonstick pan. Cover and cook until fully set. Set aside.", "seconds": 240 },
+            { "text": "Masak bawang dan kangkung dengan sedikit air sampai layu. Tambahkan kecap dan telur.", "textEn": "Cook the garlic and greens with a splash of water until wilted. Add the soy sauce and eggs.", "seconds": 120 }
+          ]
         },
         {
-          "minPrice": 15001,
-          "maxPrice": 50000,
-          "title": "Nasi Gila Rice Cooker Sosis Bakso Telur (2-3 Porsi)",
-          "titleEn": "One-Pot Rice Cooker Nasi Gila with Sausage & Egg (2-3 Meals)",
-          "ingredientsBreakdown": "Beras 2 cup + 2 Telur (Rp 5.000) + Sosis & Bakso eceran (Rp 5.000) + Sawi/Kol (Rp 2.500) + Bumbu Nasgor saset (Rp 2.500) = Rp 15.000",
-          "ingredientsBreakdownEn": "Rice + 2 Eggs (Rp 5,000) + Sausages & Meatballs (Rp 5,000) + Greens (Rp 2,500) + Seasoning pack (Rp 2,500) = Rp 15,000",
-          "stepsSummary": "Masukkan beras, potongan sosis, bakso, sayur, dan bumbu ke rice cooker. Tekan Cook, matang langsung siap makan seharian.",
-          "stepsSummaryEn": "Toss washed rice, sliced sausage, meatballs, greens, and seasoning into the rice cooker. Press Cook for a full day's meals."
+          "id": "jabodetabek-sosis",
+          "title": "Orak-arik sosis bakso",
+          "titleEn": "Sausage and meatball scramble",
+          "items": [
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 5000 },
+            { "id": "sausage-meatball", "name": "1 bungkus sosis dan bakso", "nameEn": "1 pack of sausages and meatballs", "price": 5000 },
+            { "id": "cabbage", "name": "1 potong kol", "nameEn": "1 wedge of cabbage", "price": 2500 },
+            { "id": "fried-rice-mix", "name": "1 saset bumbu nasi goreng", "nameEn": "1 sachet of fried rice seasoning", "price": 2500 }
+          ],
+          "steps": [
+            { "text": "Iris tipis sosis, bakso dan kol. Kocok telur.", "textEn": "Thinly slice the sausages, meatballs and cabbage. Beat the eggs." },
+            { "text": "Masak sosis dan bakso di wajan dengan sedikit air hingga matang seluruhnya.", "textEn": "Cook the sliced sausages and meatballs with a splash of water until fully cooked." },
+            { "text": "Tambahkan kol dan bumbu sedikit demi sedikit. Aduk hingga layu.", "textEn": "Add cabbage and seasoning to taste. Stir until wilted.", "seconds": 120 },
+            { "text": "Tuang telur. Orak-arik sampai matang merata.", "textEn": "Pour in the eggs and scramble until fully set.", "seconds": 120 }
+          ]
         }
       ]
     },
@@ -216,7 +269,6 @@
       "name": "Bandung / Jatinangor / Jabar",
       "nameEn": "Bandung / Jatinangor / West Java",
       "shortName": "Bandung / Jabar",
-      "flag": "🇮🇩",
       "country": "ID",
       "currency": "IDR",
       "currencySymbol": "Rp",
@@ -224,202 +276,6 @@
       "maxBudget": 50000,
       "stepBudget": 1000,
       "defaultBudget": 13000,
-      "costIndexLabel": "Ramah Mahasiswa (Mulai Rp 8.000/porsi)",
-      "costIndexLabelEn": "Student Friendly (From Rp 8,000/meal)",
-      "description": "Surga Warung Nasi Sunda (lalapan + sambal gratis), Seblak prasmanan, dan Cuanki hangat.",
-      "descriptionEn": "Famous for Sundanese rice stalls with free fresh veggies & sambal, customizable Seblak, and hot Cuanki.",
-      "benchmarks": {
-        "noodlePack": 3500,
-        "eggSingle": 2500,
-        "tempehBlock": 3000,
-        "greensBunch": 2000,
-        "ricePortion": 4000,
-        "streetMealMin": 8000
-      },
-      "streetFoodOptions": [
-        {
-          "minPrice": 5000,
-          "maxPrice": 10000,
-          "title": "Nasi Tutug Oncom / Nasi Kuning Pagi + Gorengan Bala-Bala",
-          "titleEn": "Sundanese Tutug Oncom Rice + Crispy Veggie Fritters",
-          "place": "Warung Tenda Pagi / Sekitar Kampus",
-          "breakdown": "Nasi Kuning / Tutug Oncom (Rp 6.000) + 2 Bala-Bala / Gehu Pedas (Rp 3.000) + Teh Hangat Gratis = Rp 9.000",
-          "breakdownEn": "Turmeric or Oncom Rice (Rp 6,000) + 2 Stuffed Tofu/Veggie Fritters (Rp 3,000) + Free Hot Tea = Rp 9,000"
-        },
-        {
-          "minPrice": 10001,
-          "maxPrice": 15000,
-          "title": "Warung Nasi Sunda: Nasi + Telur/Tahu Tempe + Lalapan & Sambal Dadak Gratis",
-          "titleEn": "Sundanese Warung: Rice + Egg/Tempeh + Free Fresh Lalapan & Sambal",
-          "place": "Warung Nasi Ampera Hemat / Kantin Jatinangor & Dipatiukur",
-          "breakdown": "Nasi Putih (Rp 4.000) + Telur Dadar Krispi (Rp 5.000) + Tahu/Tempe (Rp 3.000) + Lalapan Kol/Timun & Sambal Gratis + Teh Tawar Gratis = Rp 12.000",
-          "breakdownEn": "Steamed Rice (Rp 4,000) + Crispy Omelet (Rp 5,000) + Tofu/Tempeh (Rp 3,000) + Free Veggies, Sambal & Tea = Rp 12,000"
-        },
-        {
-          "minPrice": 15001,
-          "maxPrice": 25000,
-          "title": "Seblak Prasmanan Komplit (Telur + Kerupuk + Siomay + Sawi) / Ayam Penyet",
-          "titleEn": "Custom Seblak Bowl (Egg, Crackers, Dumplings, Greens) or Smashed Chicken",
-          "place": "Warung Seblak Prasmanan / Warung Nasi Sunda",
-          "breakdown": "Seblak Prasmanan Telur + Sayur + Makaroni + Bakso (Rp 13.000) + Nasi Putih (Rp 3.000) = Rp 16.000",
-          "breakdownEn": "Loaded Seblak Bowl with Egg & Greens (Rp 13,000) + Side of Rice (Rp 3,000) = Rp 16,000"
-        },
-        {
-          "minPrice": 25001,
-          "maxPrice": 50000,
-          "title": "Paket Nasi Ayam Bakar Madu + Tahu Tempe + Sayur Asem Sunda",
-          "titleEn": "Honey Grilled Chicken Set + Tofu Tempeh + Sundanese Tamarind Soup",
-          "place": "Warung Nasi Sunda",
-          "breakdown": "Paket Ayam Bakar + Nasi + Tahu Tempe + Sayur Asem + Lalapan Sambal (Rp 22.000) + Es Jeruk (Rp 4.000) = Rp 26.000",
-          "breakdownEn": "Grilled Chicken Combo + Tamarind Soup + Lalapan (Rp 22,000) + Fresh Orange Juice (Rp 4,000) = Rp 26,000"
-        }
-      ],
-      "cookOptions": [
-        {
-          "minPrice": 5000,
-          "maxPrice": 10000,
-          "title": "Seblak Mie Kerupuk Kencur Ala Kosan",
-          "titleEn": "Homemade Aromatic Kencur Seblak Noodle & Crackers",
-          "ingredientsBreakdown": "Kerupuk mentah segenggam (Rp 1.500) + 1 Mie Instan (Rp 3.500) + 1 Telur (Rp 2.500) + Kencur & Cabai (Rp 1.000) = Rp 8.500",
-          "ingredientsBreakdownEn": "Raw Crackers (Rp 1,500) + 1 Instant Noodle (Rp 3,500) + 1 Egg (Rp 2,500) + Aromatic Ginger & Chili (Rp 1,000) = Rp 8,500",
-          "stepsSummary": "Tumis bawang putih, kencur, dan cabai. Masukkan air, rebus kerupuk sampai lembut, masukkan telur dan mie.",
-          "stepsSummaryEn": "Sauté garlic, kencur (aromatic ginger), and chili. Add water, simmer raw crackers until soft, then add egg and noodles."
-        },
-        {
-          "minPrice": 10001,
-          "maxPrice": 16000,
-          "title": "Nasi Tutug Tempe Kemangi + Telur Ceplok",
-          "titleEn": "Smashed Spiced Tempeh Rice with Lemon Basil & Fried Egg",
-          "ingredientsBreakdown": "1 papan Tempe (Rp 3.000) + 2 Telur (Rp 5.000) + Kemangi & Cabai Bawang (Rp 2.500) = Rp 10.500",
-          "ingredientsBreakdownEn": "1 Tempeh block (Rp 3,000) + 2 Eggs (Rp 5,000) + Lemon Basil, Garlic & Chili (Rp 2,500) = Rp 10,500",
-          "stepsSummary": "Goreng tempe lalu penyet bersama sambal kencur bawang dan daun kemangi, aduk dengan nasi hangat + telur ceplok.",
-          "stepsSummaryEn": "Fry tempeh and smash with garlic-kencur chili paste and fresh basil, then mix into hot rice with a fried egg."
-        },
-        {
-          "minPrice": 16001,
-          "maxPrice": 50000,
-          "title": "Tumis Tahu Susu / Tahu Kuning + Telur Orak-Arik Sayur (2-3 Porsi)",
-          "titleEn": "Silky Yellow Tofu & Egg Vegetable Stir-Fry (2-3 Meals)",
-          "ingredientsBreakdown": "1 bks Tahu Bandung (Rp 5.000) + 3 Telur (Rp 7.500) + Sawi Putih & Daun Bawang (Rp 3.000) + Saus Tiram saset (Rp 2.000) = Rp 17.500",
-          "ingredientsBreakdownEn": "Bandung Yellow Tofu pack (Rp 5,000) + 3 Eggs (Rp 7,500) + Napa Cabbage & Scallions (Rp 3,000) + Oyster Sauce (Rp 2,000) = Rp 17,500",
-          "stepsSummary": "Goreng tahu setengah berkulit, tumis bersama telur orak-arik, sawi putih, dan saus tiram. Gurih lembut buat seharian!",
-          "stepsSummaryEn": "Pan-fry tofu until lightly golden, stir-fry with scrambled eggs, napa cabbage, and oyster sauce. Delicious for a full day!"
-        }
-      ]
-    },
-    {
-      "id": "surabaya_malang",
-      "name": "Surabaya / Malang / Jatim",
-      "nameEn": "Surabaya / Malang / East Java",
-      "shortName": "Surabaya / Malang",
-      "flag": "🇮🇩",
-      "country": "ID",
-      "currency": "IDR",
-      "currencySymbol": "Rp",
-      "minBudget": 5000,
-      "maxBudget": 50000,
-      "stepBudget": 1000,
-      "defaultBudget": 12000,
-      "costIndexLabel": "Porsi Kenyang (Mulai Rp 8.000/porsi)",
-      "costIndexLabelEn": "Hearty Portions (From Rp 8,000/meal)",
-      "description": "Khas Penyetan sambal korek, Nasi Pecel pincuk pagi, Bakwan Malang, dan Lalapan mahasiswa.",
-      "descriptionEn": "Home of fiery Penyetan sambal, morning Nasi Pecel, Malang meatball soup, and student Lalapan stalls.",
-      "benchmarks": {
-        "noodlePack": 3500,
-        "eggSingle": 2500,
-        "tempehBlock": 2500,
-        "greensBunch": 1500,
-        "ricePortion": 3500,
-        "streetMealMin": 8000
-      },
-      "streetFoodOptions": [
-        {
-          "minPrice": 5000,
-          "maxPrice": 10000,
-          "title": "Nasi Pecel Pincuk + Tempe Mendol + Peyek",
-          "titleEn": "East Java Nasi Pecel (Peanut Sauce Greens) + Tempe Mendol + Cracker",
-          "place": "Warung Pecel Pagi / Lalapan Kampus",
-          "breakdown": "Nasi Pecel Sayur Komplit + Peyek Kacang + Tempe/Mendol (Rp 8.000) + Es Teh (Rp 2.000) = Rp 10.000",
-          "breakdownEn": "Nasi Pecel with Peanut Dressing + Spiced Tempeh Mendol + Peanut Cracker (Rp 8,000) + Iced Tea (Rp 2,000) = Rp 10,000"
-        },
-        {
-          "minPrice": 10001,
-          "maxPrice": 15000,
-          "title": "Sego Sambel / Penyetan Telur Dadar + Tahu Tempe + Terong",
-          "titleEn": "Sego Sambel (Fiery Chili Rice) with Omelet, Tofu, Tempeh & Eggplant",
-          "place": "Warung Penyetan / Lalapan Tenda",
-          "breakdown": "Nasi Putih + Telur Dadar + Tahu Tempe Terong Penyet Sambal Tomat/Bawang (Rp 11.000) + Es Teh (Rp 3.000) = Rp 14.000",
-          "breakdownEn": "Rice + Omelet + Smashed Tofu, Tempeh & Eggplant in Chili Sambal (Rp 11,000) + Iced Tea (Rp 3,000) = Rp 14,000"
-        },
-        {
-          "minPrice": 15001,
-          "maxPrice": 22000,
-          "title": "Soto Ayam Lamongan Koya Melimpah / Lalapan Ayam Goreng",
-          "titleEn": "Lamongan Chicken Soto with Crispy Koya or Fried Chicken Lalapan",
-          "place": "Depot Soto / Lalapan Mahasiswa",
-          "breakdown": "Soto Ayam Nasi Campur Koya Sepuasnya (Rp 13.000) + Telur Muda/Sate Kerang (Rp 3.000) + Es Teh (Rp 3.000) = Rp 19.000",
-          "breakdownEn": "Chicken Soto Rice with Extra Koya Powder (Rp 13,000) + Side Skewer (Rp 3,000) + Iced Tea (Rp 3,000) = Rp 19,000"
-        },
-        {
-          "minPrice": 22001,
-          "maxPrice": 50000,
-          "title": "Rawon Daging / Bebek Goreng Bumbu Hitam Madura",
-          "titleEn": "East Java Beef Rawon or Madura Black-Spice Fried Duck",
-          "place": "Warung Bebek Madura / Depot Rawon",
-          "breakdown": "Nasi Bebek Bumbu Hitam + Serundeng + Sambal Pencit (Rp 22.000) + Es Sinom/Teh (Rp 4.000) = Rp 26.000",
-          "breakdownEn": "Madura Fried Duck Rice with Coconut Flakes & Green Mango Sambal (Rp 22,000) + Drink (Rp 4,000) = Rp 26,000"
-        }
-      ],
-      "cookOptions": [
-        {
-          "minPrice": 5000,
-          "maxPrice": 10000,
-          "title": "Penyetan Tempe Telur Sambal Bawang Panas",
-          "titleEn": "Smashed Fried Egg & Tempeh in Sizzling Garlic Chili Oil",
-          "ingredientsBreakdown": "1 papan Tempe Malang (Rp 2.500) + 1 Telur (Rp 2.500) + Cabai Rawit & Bawang Putih (Rp 1.500) = Rp 6.500",
-          "ingredientsBreakdownEn": "1 Malang Tempeh block (Rp 2,500) + 1 Egg (Rp 2,500) + Chili & Garlic (Rp 1,500) = Rp 6,500",
-          "stepsSummary": "Goreng tempe dan telur mata sapi, ulek cabai rawit dan bawang putih mentah dengan garam, siram minyak bekas goreng yang mendidih!",
-          "stepsSummaryEn": "Fry tempeh and egg, crush raw chili and garlic with salt, then pour boiling hot cooking oil right over the sambal!"
-        },
-        {
-          "minPrice": 10001,
-          "maxPrice": 16000,
-          "title": "Tahu Telur Kecap Petis / Bumbu Kacang Kosan",
-          "titleEn": "Surabaya-Style Tofu Omelet with Sweet Soy & Peanut Drizzle",
-          "ingredientsBreakdown": "3 potong Tahu Putih (Rp 2.500) + 2 Telur (Rp 5.000) + Tauge & Daun Bawang (Rp 2.000) + Kecap & Bawang (Rp 2.000) = Rp 11.500",
-          "ingredientsBreakdownEn": "3 Tofu pieces (Rp 2,500) + 2 Eggs (Rp 5,000) + Bean Sprouts & Scallions (Rp 2,000) + Sweet Soy & Garlic (Rp 2,000) = Rp 11,500",
-          "stepsSummary": "Potong dadu tahu, kocok bersama 2 telur dan daun bawang, goreng tebal lalu siram sambal kecap bawang putih dan tauge rebus.",
-          "stepsSummaryEn": "Cube tofu, beat with 2 eggs and scallions, pan-fry thick, and top with blanched bean sprouts and spicy garlic sweet soy sauce."
-        },
-        {
-          "minPrice": 16001,
-          "maxPrice": 50000,
-          "title": "Sayur Lodeh / Sop Ayam Tahu Tempe (Stok 3 Porsi)",
-          "titleEn": "Savory Chicken, Tofu & Veggie Soup (3 Servings)",
-          "ingredientsBreakdown": "Sayap/Dada Ayam 250g (Rp 9.000) + Paket Sayur Sop (Rp 3.000) + Tahu Tempe (Rp 4.000) + Bumbu (Rp 2.000) = Rp 18.000",
-          "ingredientsBreakdownEn": "250g Chicken (Rp 9,000) + Soup Veggie Pack (Rp 3,000) + Tofu & Tempeh (Rp 4,000) + Spices (Rp 2,000) = Rp 18,000",
-          "stepsSummary": "Masak sop ayam hangat di panci listrik, goreng tahu tempe sebagai pendamping. Hemat untuk makan pagi sampai malam.",
-          "stepsSummaryEn": "Simmer chicken vegetable soup in an electric pot and fry crispy tofu and tempeh on the side. Covers breakfast through dinner."
-        }
-      ]
-    },
-    {
-      "id": "medan",
-      "name": "Medan / Padang / Sumatera",
-      "nameEn": "Medan / Padang / Sumatra",
-      "shortName": "Medan / Sumatera",
-      "flag": "🇮🇩",
-      "country": "ID",
-      "currency": "IDR",
-      "currencySymbol": "Rp",
-      "minBudget": 5000,
-      "maxBudget": 50000,
-      "stepBudget": 1000,
-      "defaultBudget": 14000,
-      "costIndexLabel": "Kaya Rempah (Mulai Rp 9.000/porsi)",
-      "costIndexLabelEn": "Bold & Savory (From Rp 9,000/meal)",
-      "description": "Khas Mie Balap porsi jumbo, Nasi Gurih/Lemak pagi, dan Nasi Bungkus Ampera berlauk mantap.",
-      "descriptionEn": "Known for wok-charred Mie Balap, fragrant Nasi Gurih coconut rice, and Ampera Padang rice packs.",
       "benchmarks": {
         "noodlePack": 3500,
         "eggSingle": 2500,
@@ -428,55 +284,304 @@
         "ricePortion": 4000,
         "streetMealMin": 9000
       },
-      "streetFoodOptions": [
+      "buy": [
         {
-          "minPrice": 5000,
-          "maxPrice": 11000,
-          "title": "Mie Balap Kwitiau/Bihun + Telur / Nasi Gurih Bungkus",
-          "titleEn": "Medan Mie Balap Stir-Fried Noodles with Egg or Nasi Gurih",
-          "place": "Warung Mie Balap Pagi / Tenda Sarapan",
-          "breakdown": "Mie Balap Bihun/Kwetiau pakai Telur & Sawi + Sambal Cabai Hijau (Rp 9.000)",
-          "breakdownEn": "Wok-fried Bihun/Kwetiau Mie Balap with Egg, Greens & Green Chili Sambal (Rp 9,000)"
+          "id": "bandung-kuning",
+          "title": "Nasi kuning + bala-bala",
+          "titleEn": "Turmeric rice + fritters",
+          "place": "Warung sarapan",
+          "placeEn": "Breakfast stall",
+          "items": [
+            { "id": "bandung-kuning-0", "name": "Nasi kuning", "nameEn": "Turmeric rice", "price": 6000 },
+            { "id": "bandung-kuning-1", "name": "2 bala-bala", "nameEn": "2 vegetable fritters", "price": 3000 }
+          ]
         },
         {
-          "minPrice": 11001,
-          "maxPrice": 16000,
-          "title": "Nasi Ampera: Nasi + Telur Dadar Tebal / Ikan Sambal + Sayur Nangka",
-          "titleEn": "Ampera Rice Stall: Rice + Thick Padang Omelet + Jackfruit Curry",
-          "place": "Warung Nasi Ampera Kampus (USU/Unand/Unsri)",
-          "breakdown": "Nasi Putih Porsi Banyak + Telur Dadar Padang / Ikan Balado + Gulai Daun Singkong/Nangka + Kuah Rendang = Rp 13.000",
-          "breakdownEn": "Extra Rice + Thick Padang Omelet or Chili Fish + Cassava Greens + Rendang Gravy = Rp 13,000"
+          "id": "bandung-sunda",
+          "title": "Nasi telur + tahu",
+          "titleEn": "Rice, egg + tofu",
+          "place": "Warung Sunda",
+          "placeEn": "Sundanese eatery",
+          "items": [
+            { "id": "bandung-sunda-0", "name": "Nasi putih", "nameEn": "Steamed rice", "price": 4000 },
+            { "id": "bandung-sunda-1", "name": "Telur dadar krispi", "nameEn": "Crispy omelet", "price": 5000 },
+            { "id": "bandung-sunda-2", "name": "Tahu dan lalapan", "nameEn": "Tofu and fresh vegetables", "price": 3000 }
+          ]
         },
         {
-          "minPrice": 16001,
-          "maxPrice": 50000,
-          "title": "Nasi Padang Ayam Bakar / Rendang + Teh Manis Dingin",
-          "titleEn": "Full Padang Rice with Grilled Chicken or Beef Rendang",
-          "place": "RM Padang / Ampera",
-          "breakdown": "Nasi Bungkus Ayam Bakar/Rendang (Rp 18.000) + Teh Manis Dingin (Rp 4.000) = Rp 22.000",
-          "breakdownEn": "Takeout Grilled Chicken/Rendang Rice (Rp 18,000) + Sweet Iced Tea (Rp 4,000) = Rp 22,000"
+          "id": "bandung-seblak",
+          "title": "Seblak + nasi",
+          "titleEn": "Spicy cracker soup + rice",
+          "place": "Warung seblak",
+          "placeEn": "Seblak stall",
+          "items": [
+            { "id": "bandung-seblak-0", "name": "Seblak telur, sayur, makaroni dan bakso", "nameEn": "Cracker soup with egg, vegetables, macaroni and meatballs", "price": 13000 },
+            { "id": "bandung-seblak-1", "name": "Nasi putih", "nameEn": "Steamed rice", "price": 3000 }
+          ]
+        },
+        {
+          "id": "bandung-bakar",
+          "title": "Paket ayam bakar",
+          "titleEn": "Grilled chicken set",
+          "place": "Warung Sunda",
+          "placeEn": "Sundanese eatery",
+          "items": [
+            { "id": "bandung-bakar-0", "name": "Nasi, ayam bakar, tahu, tempe dan sayur asem", "nameEn": "Rice, grilled chicken, tofu, tempeh and tamarind soup", "price": 22000 },
+            { "id": "bandung-bakar-1", "name": "Es jeruk", "nameEn": "Iced orange juice", "price": 4000 }
+          ]
         }
       ],
-      "cookOptions": [
+      "cook": [
         {
-          "minPrice": 5000,
-          "maxPrice": 11000,
-          "title": "Telur Dadar Padang Tebal Daun Kunyit & Bawang",
-          "titleEn": "Thick Crispy Padang-Style Omelet with Scallions",
-          "ingredientsBreakdown": "2 butir Telur (Rp 5.000) + 1 sdm Tepung Beras/Bumbu (Rp 1.000) + Daun bawang & Cabai (Rp 2.000) = Rp 8.000",
-          "ingredientsBreakdownEn": "2 Eggs (Rp 5,000) + 1 tbsp Flour/Spices (Rp 1,000) + Scallions & Chili (Rp 2,000) = Rp 8,000",
-          "stepsSummary": "Kocok telur dengan irisan daun bawang, cabai giling/iris, dan sedikit tepung agar mengembang tebal. Goreng dengan minyak panas.",
-          "stepsSummaryEn": "Beat eggs with lots of scallions, chili, and a pinch of flour for extra thickness. Fry in hot oil until crispy outside."
+          "id": "bandung-seblak-mi",
+          "title": "Seblak mi kencur",
+          "titleEn": "Spicy noodles with aromatic ginger",
+          "items": [
+            { "id": "raw-crackers", "name": "1 genggam kerupuk mentah", "nameEn": "1 handful of uncooked tapioca crackers", "price": 1500 },
+            { "id": "noodle-1", "name": "1 bungkus mi instan", "nameEn": "1 pack of instant noodles", "price": 3500 },
+            { "id": "egg-1", "name": "1 butir telur", "nameEn": "1 egg", "price": 2500 },
+            { "id": "kencur-chili", "name": "Kencur dan cabai", "nameEn": "Aromatic ginger and chilies", "price": 1000 }
+          ],
+          "steps": [
+            { "text": "Rendam kerupuk dalam air panas sampai lentur. Haluskan kencur dan cabai.", "textEn": "Soak the crackers in hot water until pliable. Crush the aromatic ginger and chilies.", "seconds": 600 },
+            { "text": "Didihkan 300 ml air dengan bumbu halus dan kerupuk yang sudah ditiriskan.", "textEn": "Bring 300 ml water to a boil with the spice paste and drained crackers." },
+            { "text": "Masukkan mi, bumbu mi dan telur. Aduk hingga mi empuk dan telur matang.", "textEn": "Add the noodles, seasoning and egg. Stir until the noodles soften and the egg sets.", "seconds": 180 }
+          ]
         },
         {
-          "minPrice": 11001,
-          "maxPrice": 50000,
-          "title": "Terong & Tahu Balado Telur Rebus (2-3 Porsi)",
-          "titleEn": "Spicy Red Chili Balado Eggplant, Tofu & Boiled Eggs (2-3 Meals)",
-          "ingredientsBreakdown": "2 Terong Ungu (Rp 3.500) + Tahu (Rp 3.000) + 2 Telur (Rp 5.000) + Cabai Merah & Bawang (Rp 3.500) = Rp 15.000",
-          "ingredientsBreakdownEn": "2 Eggplants (Rp 3,500) + Tofu (Rp 3,000) + 2 Eggs (Rp 5,000) + Red Chili & Shallots (Rp 3,500) = Rp 15,000",
-          "stepsSummary": "Goreng terong, tahu, dan telur rebus sebentar, lalu masak dengan sambal balado merah yang gurih pedas.",
-          "stepsSummaryEn": "Lightly fry eggplant, tofu, and boiled eggs, then toss in fragrant red chili and shallot balado sauce."
+          "id": "bandung-tutug",
+          "title": "Tutug tempe kemangi + telur",
+          "titleEn": "Mashed tempeh, basil and eggs",
+          "items": [
+            { "id": "tempeh-1", "name": "1 papan tempe", "nameEn": "1 block of tempeh", "price": 3000 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 5000 },
+            { "id": "basil-chili", "name": "Kemangi, cabai dan bawang", "nameEn": "Lemon basil, chilies and shallots", "price": 2500 }
+          ],
+          "steps": [
+            { "text": "Panggang tempe di wajan sampai matang. Tumbuk kasar.", "textEn": "Toast the tempeh in a pan until cooked through. Mash coarsely.", "seconds": 300 },
+            { "text": "Masak bawang dan cabai cincang bersama tempe dan sedikit air sampai harum. Tambahkan kemangi.", "textEn": "Cook the chopped shallots and chilies with the tempeh and a splash of water until fragrant. Add basil.", "seconds": 120 },
+            { "text": "Ceplok telur di wajan antilengket sampai matang, lalu sajikan dengan tempe.", "textEn": "Cook the eggs in a nonstick pan until fully set and serve with the tempeh.", "seconds": 240 }
+          ]
+        },
+        {
+          "id": "bandung-tahu-sawi",
+          "title": "Tahu telur saus tiram",
+          "titleEn": "Tofu and eggs in oyster sauce",
+          "items": [
+            { "id": "tofu-pack", "name": "1 bungkus tahu Bandung", "nameEn": "1 pack of tofu", "price": 5000 },
+            { "id": "egg-3", "name": "3 butir telur", "nameEn": "3 eggs", "price": 7500 },
+            { "id": "napa-scallion", "name": "Sawi putih dan daun bawang", "nameEn": "Napa cabbage and scallions", "price": 3000 },
+            { "id": "oyster", "name": "1 saset saus tiram", "nameEn": "1 sachet of oyster sauce", "price": 2000 }
+          ],
+          "steps": [
+            { "text": "Potong dadu tahu. Cuci dan iris sawi serta daun bawang.", "textEn": "Cube the tofu. Rinse and slice the cabbage and scallions." },
+            { "text": "Panggang tahu di wajan antilengket sampai berwarna keemasan.", "textEn": "Toast the tofu in a nonstick pan until golden.", "seconds": 300 },
+            { "text": "Masukkan telur dan aduk hingga matang. Tambahkan sayur, saus tiram dan sedikit air. Masak sampai sawi empuk.", "textEn": "Scramble the eggs with the tofu until fully set. Add the vegetables, oyster sauce and a splash of water. Cook until tender.", "seconds": 240 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surabaya_malang",
+      "name": "Surabaya / Malang / Jatim",
+      "nameEn": "Surabaya / Malang / East Java",
+      "shortName": "Surabaya / Malang",
+      "country": "ID",
+      "currency": "IDR",
+      "currencySymbol": "Rp",
+      "minBudget": 5000,
+      "maxBudget": 50000,
+      "stepBudget": 1000,
+      "defaultBudget": 12000,
+      "benchmarks": {
+        "noodlePack": 3500,
+        "eggSingle": 2500,
+        "tempehBlock": 2500,
+        "greensBunch": 1500,
+        "ricePortion": 3500,
+        "streetMealMin": 10000
+      },
+      "buy": [
+        {
+          "id": "surabaya_malang-pecel",
+          "title": "Nasi pecel + es teh",
+          "titleEn": "Peanut sauce rice + tea",
+          "place": "Warung pecel",
+          "placeEn": "Pecel stall",
+          "items": [
+            { "id": "surabaya_malang-pecel-0", "name": "Nasi pecel, peyek dan tempe", "nameEn": "Rice, vegetables in peanut sauce, peanut crisps and tempeh", "price": 8000 },
+            { "id": "surabaya_malang-pecel-1", "name": "Es teh", "nameEn": "Iced tea", "price": 2000 }
+          ]
+        },
+        {
+          "id": "surabaya_malang-penyetan",
+          "title": "Nasi penyetan + es teh",
+          "titleEn": "Sambal rice set + tea",
+          "place": "Warung penyetan",
+          "placeEn": "Sambal stall",
+          "items": [
+            { "id": "surabaya_malang-penyetan-0", "name": "Nasi, telur, tahu, tempe dan terong penyet", "nameEn": "Rice with egg, tofu, tempeh and smashed eggplant", "price": 11000 },
+            { "id": "surabaya_malang-penyetan-1", "name": "Es teh", "nameEn": "Iced tea", "price": 3000 }
+          ]
+        },
+        {
+          "id": "surabaya_malang-soto",
+          "title": "Soto ayam + sate kerang",
+          "titleEn": "Chicken soup + clam skewers",
+          "place": "Depot soto",
+          "placeEn": "Soto stall",
+          "items": [
+            { "id": "surabaya_malang-soto-0", "name": "Soto ayam Lamongan dan nasi", "nameEn": "Lamongan chicken soup with rice", "price": 13000 },
+            { "id": "surabaya_malang-soto-1", "name": "Sate kerang", "nameEn": "Clam skewer", "price": 3000 },
+            { "id": "surabaya_malang-soto-2", "name": "Es teh", "nameEn": "Iced tea", "price": 3000 }
+          ]
+        },
+        {
+          "id": "surabaya_malang-bebek",
+          "title": "Nasi bebek + es sinom",
+          "titleEn": "Duck rice + tamarind drink",
+          "place": "Warung bebek Madura",
+          "placeEn": "Madurese duck stall",
+          "items": [
+            { "id": "surabaya_malang-bebek-0", "name": "Nasi bebek bumbu hitam dan sambal pencit", "nameEn": "Spiced duck rice and mango sambal", "price": 22000 },
+            { "id": "surabaya_malang-bebek-1", "name": "Es sinom", "nameEn": "Iced tamarind and turmeric drink", "price": 4000 }
+          ]
+        }
+      ],
+      "cook": [
+        {
+          "id": "surabaya_malang-penyet-tempe",
+          "title": "Tempe penyet + telur",
+          "titleEn": "Smashed tempeh + egg",
+          "items": [
+            { "id": "tempeh-1", "name": "1 papan tempe", "nameEn": "1 block of tempeh", "price": 2500 },
+            { "id": "egg-1", "name": "1 butir telur", "nameEn": "1 egg", "price": 2500 },
+            { "id": "chili-garlic", "name": "Cabai rawit dan bawang putih", "nameEn": "Bird’s eye chilies and garlic", "price": 1500 }
+          ],
+          "steps": [
+            { "text": "Iris tempe. Panggang di wajan antilengket sampai matang dan kedua sisinya kecokelatan.", "textEn": "Slice the tempeh. Toast in a nonstick pan until cooked through and browned on both sides.", "seconds": 300 },
+            { "text": "Masak cabai dan bawang dengan sedikit air sampai lunak. Ulek lalu penyet tempe di atas sambal.", "textEn": "Soften the chilies and garlic with a splash of water. Mash into a paste and press the tempeh into it.", "seconds": 180 },
+            { "text": "Ceplok telur hingga matang dan sajikan dengan tempe penyet.", "textEn": "Cook the egg until fully set and serve with the smashed tempeh.", "seconds": 240 }
+          ]
+        },
+        {
+          "id": "surabaya_malang-tahu-telur",
+          "title": "Tahu telur kecap",
+          "titleEn": "Tofu omelet with sweet soy sauce",
+          "items": [
+            { "id": "tofu-3", "name": "3 potong tahu putih", "nameEn": "3 pieces of tofu", "price": 2500 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 5000 },
+            { "id": "sprouts-scallion", "name": "Tauge dan daun bawang", "nameEn": "Bean sprouts and scallions", "price": 2000 },
+            { "id": "garlic-soy", "name": "Bawang putih dan kecap", "nameEn": "Garlic and sweet soy sauce", "price": 2000 }
+          ],
+          "steps": [
+            { "text": "Rebus tauge sampai matang. Tiriskan. Potong dadu tahu dan iris daun bawang.", "textEn": "Boil the bean sprouts until thoroughly cooked. Drain. Cube the tofu and slice the scallions.", "seconds": 180 },
+            { "text": "Kocok telur, tahu dan daun bawang. Masak di wajan antilengket, balik dan masak hingga kedua sisi matang.", "textEn": "Mix the beaten eggs, tofu and scallions. Cook in a nonstick pan, flipping until fully set on both sides.", "seconds": 300 },
+            { "text": "Campur kecap dan bawang cincang. Sajikan tahu telur dengan tauge dan saus kecap.", "textEn": "Mix the soy sauce with minced garlic. Top the omelet with sprouts and sauce." }
+          ]
+        },
+        {
+          "id": "surabaya_malang-sop",
+          "title": "Sup ayam tahu tempe",
+          "titleEn": "Chicken, tofu and tempeh soup",
+          "items": [
+            { "id": "chicken-250", "name": "250 g ayam", "nameEn": "250 g chicken", "price": 9000 },
+            { "id": "soup-veggies", "name": "1 bungkus sayuran sup", "nameEn": "1 pack of soup vegetables", "price": 3000 },
+            { "id": "tofu-tempeh", "name": "Tahu dan tempe", "nameEn": "Tofu and tempeh", "price": 4000 },
+            { "id": "soup-mix", "name": "1 saset bumbu sup", "nameEn": "1 sachet of soup seasoning", "price": 2000 }
+          ],
+          "steps": [
+            { "text": "Potong sayuran, tahu dan tempe. Rebus ayam dalam 700 ml air hingga matang sampai bagian tengah.", "textEn": "Chop the vegetables, tofu and tempeh. Simmer chicken in 700 ml water until fully cooked through." },
+            { "text": "Tambahkan tempe dan sayuran keras seperti wortel. Rebus hingga empuk.", "textEn": "Add tempeh and firm vegetables such as carrots. Simmer until tender.", "seconds": 480 },
+            { "text": "Masukkan tahu, sisa sayuran dan bumbu. Masak hingga seluruh bahan matang.", "textEn": "Add tofu, the remaining vegetables and seasoning. Simmer until cooked through.", "seconds": 300 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medan",
+      "name": "Medan / Padang / Sumatera",
+      "nameEn": "Medan / Padang / Sumatra",
+      "shortName": "Medan / Sumatera",
+      "country": "ID",
+      "currency": "IDR",
+      "currencySymbol": "Rp",
+      "minBudget": 5000,
+      "maxBudget": 50000,
+      "stepBudget": 1000,
+      "defaultBudget": 14000,
+      "benchmarks": {
+        "noodlePack": 3500,
+        "eggSingle": 2500,
+        "tempehBlock": 3000,
+        "greensBunch": 2000,
+        "ricePortion": 4000,
+        "streetMealMin": 9000
+      },
+      "buy": [
+        {
+          "id": "medan-balap",
+          "title": "Mi balap telur",
+          "titleEn": "Stir-fried rice noodles + egg",
+          "place": "Warung mi balap",
+          "placeEn": "Breakfast noodle stall",
+          "items": [
+            { "id": "medan-balap-0", "name": "Mi balap dengan telur, sawi dan sambal hijau", "nameEn": "Stir-fried rice noodles with egg, greens and green sambal", "price": 9000 }
+          ]
+        },
+        {
+          "id": "medan-ampera",
+          "title": "Nasi Ampera telur dadar",
+          "titleEn": "Rice with Padang omelet",
+          "place": "Warung Ampera",
+          "placeEn": "Ampera rice stall",
+          "items": [
+            { "id": "medan-ampera-0", "name": "Nasi, telur dadar Padang dan gulai daun singkong", "nameEn": "Rice, Padang omelet and cassava leaf curry", "price": 13000 }
+          ]
+        },
+        {
+          "id": "medan-rendang",
+          "title": "Nasi rendang + es teh",
+          "titleEn": "Rendang rice + iced tea",
+          "place": "Rumah makan Padang",
+          "placeEn": "Padang restaurant",
+          "items": [
+            { "id": "medan-rendang-0", "name": "Nasi rendang", "nameEn": "Rendang rice", "price": 18000 },
+            { "id": "medan-rendang-1", "name": "Es teh manis", "nameEn": "Sweet iced tea", "price": 4000 }
+          ]
+        }
+      ],
+      "cook": [
+        {
+          "id": "medan-dadar",
+          "title": "Telur dadar Padang",
+          "titleEn": "Padang omelet",
+          "items": [
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 5000 },
+            { "id": "rice-flour", "name": "1 sdm tepung beras berbumbu", "nameEn": "1 tbsp seasoned rice flour", "price": 1000 },
+            { "id": "scallion-chili", "name": "Daun bawang dan cabai", "nameEn": "Scallions and chilies", "price": 2000 }
+          ],
+          "steps": [
+            { "text": "Iris daun bawang dan cabai. Larutkan tepung dengan 1 sdm air.", "textEn": "Slice the scallions and chilies. Mix the rice flour with 1 tbsp water." },
+            { "text": "Kocok telur hingga berbusa, lalu campur dengan larutan tepung, daun bawang dan cabai.", "textEn": "Beat the eggs until foamy, then mix with the flour slurry, scallions and chilies." },
+            { "text": "Tuang ke wajan kecil antilengket. Tutup dan masak dengan api kecil. Balik hingga bagian tengah matang.", "textEn": "Pour into a small nonstick pan. Cover and cook over low heat. Flip and cook until the center sets.", "seconds": 300 }
+          ]
+        },
+        {
+          "id": "medan-balado",
+          "title": "Terong tahu balado + telur",
+          "titleEn": "Chili eggplant with tofu and eggs",
+          "items": [
+            { "id": "eggplant-2", "name": "2 terong ungu", "nameEn": "2 eggplants", "price": 3500 },
+            { "id": "tofu-pack", "name": "1 bungkus tahu", "nameEn": "1 pack of tofu", "price": 3000 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 5000 },
+            { "id": "red-chili", "name": "Cabai merah dan bawang", "nameEn": "Red chilies and shallots", "price": 3500 }
+          ],
+          "steps": [
+            { "text": "Rebus telur sampai matang, dinginkan dan kupas. Potong tahu dan terong.", "textEn": "Hard-boil, cool and peel the eggs. Chop the tofu and eggplants.", "seconds": 600 },
+            { "text": "Haluskan cabai dan bawang. Masak dengan sedikit air sampai harum.", "textEn": "Crush the chilies and shallots. Cook with a splash of water until fragrant.", "seconds": 180 },
+            { "text": "Masukkan terong dan tahu. Tutup dan masak sampai empuk. Tambahkan telur lalu aduk rata.", "textEn": "Add the eggplant and tofu. Cover and cook until tender. Stir in the eggs.", "seconds": 420 }
+          ]
         }
       ]
     },
@@ -485,7 +590,6 @@
       "name": "Makassar / Bali / Luar Jawa",
       "nameEn": "Makassar / Bali / Eastern Indonesia",
       "shortName": "Makassar / Bali",
-      "flag": "🇮🇩",
       "country": "ID",
       "currency": "IDR",
       "currencySymbol": "Rp",
@@ -493,10 +597,6 @@
       "maxBudget": 50000,
       "stepBudget": 1000,
       "defaultBudget": 14000,
-      "costIndexLabel": "Nasi Jinggo & Kuning (Mulai Rp 6.000/porsi)",
-      "costIndexLabelEn": "Nasi Jinggo & Yellow Rice (From Rp 6,000/meal)",
-      "description": "Andalan Nasi Jinggo Bali (Rp 5k–7k), Nasi Kuning Riburane/begadang, dan Lalapan Ikan.",
-      "descriptionEn": "Powered by Balinese Nasi Jinggo packs (Rp 5k–7k), savory Nasi Kuning, and grilled fish stalls.",
       "benchmarks": {
         "noodlePack": 3500,
         "eggSingle": 2500,
@@ -505,278 +605,372 @@
         "ricePortion": 4000,
         "streetMealMin": 6000
       },
-      "streetFoodOptions": [
+      "buy": [
         {
-          "minPrice": 5000,
-          "maxPrice": 10000,
-          "title": "Nasi Jinggo Bali / Nasi Kuning Bungkus + Sambal",
-          "titleEn": "Balinese Nasi Jinggo or Savory Yellow Rice Pack",
-          "place": "Warung Nasi Jinggo / Tenda Nasi Kuning",
-          "breakdown": "1–2 Bungkus Nasi Jinggo Ayam Suwir + Mie Goreng + Tempe Orek + Sambal (Rp 6.000 - Rp 10.000)",
-          "breakdownEn": "1–2 Packs of Nasi Jinggo with Shredded Chicken, Fried Noodles, Sweet Tempeh & Sambal (Rp 6,000 - Rp 10,000)"
+          "id": "makassar_bali-jinggo",
+          "title": "Nasi jinggo ayam",
+          "titleEn": "Balinese chicken rice",
+          "place": "Warung nasi jinggo",
+          "placeEn": "Balinese rice stall",
+          "items": [
+            { "id": "makassar_bali-jinggo-0", "name": "1 bungkus nasi jinggo ayam, mi dan tempe", "nameEn": "1 rice parcel with shredded chicken, noodles and tempeh", "price": 6000 }
+          ]
         },
         {
-          "minPrice": 10001,
-          "maxPrice": 16000,
-          "title": "Nasi Campur / Nasi Kuning Telur + Ikan Tongkol Balado",
-          "titleEn": "Mixed Rice or Yellow Rice with Egg & Spicy Skipjack Tuna",
-          "place": "Warung Makan Kampus (Unhas / Unud / Sekitar Kos)",
-          "breakdown": "Nasi Campur Lauk Ikan/Telur + Sayur + Sambal (Rp 13.000) + Es Teh (Rp 2.000) = Rp 15.000",
-          "breakdownEn": "Mixed Rice with Fish/Egg + Veggies + Sambal (Rp 13,000) + Iced Tea (Rp 2,000) = Rp 15,000"
+          "id": "makassar_bali-jinggo-dua",
+          "title": "Dua bungkus nasi jinggo",
+          "titleEn": "Two Balinese rice parcels",
+          "place": "Warung nasi jinggo",
+          "placeEn": "Balinese rice stall",
+          "items": [
+            { "id": "makassar_bali-jinggo-dua-0", "name": "Paket 2 bungkus nasi jinggo ayam", "nameEn": "Set of 2 chicken rice parcels", "price": 10000 }
+          ]
         },
         {
-          "minPrice": 16001,
-          "maxPrice": 50000,
-          "title": "Coto Makassar + Ketupat / Nasi Ayam Betutu Paket Mahasiswa",
-          "titleEn": "Coto Makassar Beef Soup with Ketupat or Student Ayam Betutu Set",
-          "place": "Warung Coto / Warung Nasi Bali",
-          "breakdown": "Semangkuk Coto Makassar Hangat + 2 Ketupat (Rp 18.000) atau Paket Nasi Ayam Betutu Komplit (Rp 20.000)",
-          "breakdownEn": "Hot Bowl of Coto Makassar + 2 Rice Cakes (Rp 18,000) or Complete Ayam Betutu Rice Set (Rp 20,000)"
+          "id": "makassar_bali-campur",
+          "title": "Nasi campur ikan + es teh",
+          "titleEn": "Fish rice plate + iced tea",
+          "place": "Warung nasi campur",
+          "placeEn": "Mixed rice stall",
+          "items": [
+            { "id": "makassar_bali-campur-0", "name": "Nasi campur ikan dan sayur", "nameEn": "Rice with fish and vegetables", "price": 13000 },
+            { "id": "makassar_bali-campur-1", "name": "Es teh", "nameEn": "Iced tea", "price": 2000 }
+          ]
+        },
+        {
+          "id": "makassar_bali-coto",
+          "title": "Coto Makassar + ketupat",
+          "titleEn": "Makassar beef soup + rice cakes",
+          "place": "Warung coto",
+          "placeEn": "Coto stall",
+          "items": [
+            { "id": "makassar_bali-coto-0", "name": "1 mangkuk coto dan 2 ketupat", "nameEn": "1 bowl of beef soup and 2 rice cakes", "price": 18000 }
+          ]
+        },
+        {
+          "id": "makassar_bali-betutu",
+          "title": "Nasi ayam betutu",
+          "titleEn": "Balinese spiced chicken rice",
+          "place": "Warung Bali",
+          "placeEn": "Balinese eatery",
+          "items": [
+            { "id": "makassar_bali-betutu-0", "name": "Paket nasi ayam betutu", "nameEn": "Spiced chicken rice set", "price": 20000 }
+          ]
         }
       ],
-      "cookOptions": [
+      "cook": [
         {
-          "minPrice": 5000,
-          "maxPrice": 11000,
-          "title": "Mie Kuah Telur Sambal Matah Jeruk Nipis",
-          "titleEn": "Savory Egg Noodle Soup with Fresh Balinese Sambal Matah",
-          "ingredientsBreakdown": "1 Mie Instan (Rp 3.500) + 1 Telur (Rp 2.500) + Bawang merah, cabai, jeruk nipis (Rp 2.000) = Rp 8.000",
-          "ingredientsBreakdownEn": "1 Instant Noodle (Rp 3,500) + 1 Egg (Rp 2,500) + Shallots, chili & lime (Rp 2,000) = Rp 8,000",
-          "stepsSummary": "Masak mie dan telur, tambahkan irisan bawang merah dan cabai rawit segar yang disiram sedikit minyak panas dan perasan jeruk nipis.",
-          "stepsSummaryEn": "Cook noodles with egg, then top with thinly sliced shallots and chili drizzled with hot oil and fresh lime juice."
+          "id": "makassar_bali-matah",
+          "title": "Mi kuah telur sambal matah",
+          "titleEn": "Egg noodles with shallots and lime",
+          "items": [
+            { "id": "noodle-1", "name": "1 bungkus mi instan", "nameEn": "1 pack of instant noodles", "price": 3500 },
+            { "id": "egg-1", "name": "1 butir telur", "nameEn": "1 egg", "price": 2500 },
+            { "id": "matah", "name": "Bawang merah, cabai dan jeruk nipis", "nameEn": "Shallots, chilies and lime", "price": 2000 }
+          ],
+          "steps": [
+            { "text": "Iris bawang dan cabai, lalu campur dengan perasan jeruk nipis.", "textEn": "Thinly slice the shallots and chilies. Toss with lime juice." },
+            { "text": "Didihkan 350 ml air. Masukkan mi dan telur, aduk hingga telur matang.", "textEn": "Bring 350 ml water to a boil. Add noodles and egg, stirring until the egg sets.", "seconds": 180 },
+            { "text": "Aduk bumbu mi ke dalam kuah dan taburi irisan sambal matah.", "textEn": "Stir in the seasoning and spoon the lime and shallot mixture on top." }
+          ]
         },
         {
-          "minPrice": 11001,
-          "maxPrice": 50000,
-          "title": "Telur & Tahu Sambal Rikuh / Sambal Tomat Kemangi (2-3 Porsi)",
-          "titleEn": "Pan-Fried Eggs & Tofu in Spicy Tomato Basil Sambal (2-3 Meals)",
-          "ingredientsBreakdown": "3 Telur (Rp 7.500) + Tahu (Rp 3.000) + Tomat, Cabai, Kemangi (Rp 3.500) = Rp 14.000",
-          "ingredientsBreakdownEn": "3 Eggs (Rp 7,500) + Tofu (Rp 3,000) + Tomatoes, Chili & Basil (Rp 3,500) = Rp 14,000",
-          "stepsSummary": "Masak telur ceplok dan tahu goreng dengan tumisan sambal tomat segar dan daun kemangi wangi.",
-          "stepsSummaryEn": "Simmer fried eggs and crispy tofu in a fresh, tangy tomato chili sauce finished with fragrant lemon basil."
+          "id": "makassar_bali-tomat",
+          "title": "Tahu telur sambal tomat",
+          "titleEn": "Tofu and eggs in tomato sambal",
+          "items": [
+            { "id": "egg-3", "name": "3 butir telur", "nameEn": "3 eggs", "price": 7500 },
+            { "id": "tofu-pack", "name": "1 bungkus tahu", "nameEn": "1 pack of tofu", "price": 3000 },
+            { "id": "tomato-chili", "name": "Tomat, cabai dan kemangi", "nameEn": "Tomatoes, chilies and basil", "price": 3500 }
+          ],
+          "steps": [
+            { "text": "Potong tahu. Cincang tomat dan cabai. Petik daun kemangi.", "textEn": "Cube the tofu. Chop tomatoes and chilies. Pick the basil leaves." },
+            { "text": "Masak tomat dan cabai dengan sedikit air hingga mengental. Masukkan tahu.", "textEn": "Cook tomatoes and chilies with a little water until thickened. Add tofu.", "seconds": 240 },
+            { "text": "Pecahkan telur di atas sambal. Tutup dan masak sampai matang. Tambahkan kemangi.", "textEn": "Crack the eggs over the sambal. Cover and cook until fully set. Finish with basil.", "seconds": 300 }
+          ]
         }
       ]
     },
     {
       "id": "us_na",
-      "name": "US / North America (College Dorm)",
-      "nameEn": "US / North America (College Dorm)",
+      "name": "AS / Amerika Utara",
+      "nameEn": "US / North America",
       "shortName": "US / North America",
-      "flag": "🇺🇸",
       "country": "GLOBAL",
       "currency": "USD",
       "currencySymbol": "$",
-      "minBudget": 2,
-      "maxBudget": 25,
-      "stepBudget": 1,
-      "defaultBudget": 6,
-      "costIndexLabel": "Dorm Budget ($2–$12/meal)",
-      "costIndexLabelEn": "Dorm Budget ($2–$12/meal)",
-      "description": "Microwave mug meals, Ramen upgrades, Aldi/Trader Joe's grocery hacks, and cheap campus takeout.",
-      "descriptionEn": "Microwave mug meals, Ramen upgrades, Aldi/Trader Joe's grocery hacks, and cheap campus takeout.",
+      "minBudget": 200,
+      "maxBudget": 2500,
+      "stepBudget": 100,
+      "defaultBudget": 600,
       "benchmarks": {
-        "noodlePack": 0.5,
-        "eggSingle": 0.35,
-        "tempehBlock": 2.5,
-        "greensBunch": 1.5,
-        "ricePortion": 0.5,
-        "streetMealMin": 3.5
+        "noodlePack": 50,
+        "eggSingle": 35,
+        "tempehBlock": 250,
+        "greensBunch": 150,
+        "ricePortion": 50,
+        "streetMealMin": 298
       },
-      "streetFoodOptions": [
+      "buy": [
         {
-          "minPrice": 2,
-          "maxPrice": 4,
-          "title": "Costco Hot Dog Combo or Taco Bell Cravings Value Burrito",
-          "titleEn": "Costco $1.50 Hot Dog Combo or Taco Bell Cheesy Bean & Rice Burrito",
-          "place": "Costco Food Court / Taco Bell Value Menu",
-          "breakdown": "2x Cheesy Bean & Rice Burritos ($1.49 each = ~$3.00) or Costco Hot Dog + 20oz Soda ($1.50) + Churro/Slice ($1.99) = $3.49",
-          "breakdownEn": "2x Cheesy Bean & Rice Burritos ($1.49 each = ~$3.00) or Costco Hot Dog + 20oz Soda ($1.50) + Pizza Slice ($1.99) = $3.49"
+          "id": "us_na-burritos",
+          "title": "Dua burrito kacang keju",
+          "titleEn": "Two bean and cheese burritos",
+          "place": "Kedai burrito",
+          "placeEn": "Burrito counter",
+          "items": [
+            { "id": "us_na-burritos-0", "name": "2 burrito kacang, nasi dan keju", "nameEn": "2 bean, rice and cheese burritos", "price": 298 }
+          ]
         },
         {
-          "minPrice": 5,
-          "maxPrice": 9,
-          "title": "Wendy's $5 Biggie Bag or Trader Joe's Frozen Mandarin Chicken",
-          "titleEn": "Wendy's $5 Biggie Bag or Trader Joe's Frozen Meal Grab",
-          "place": "Wendy's / Trader Joe's Near Campus",
-          "breakdown": "Crispy Chicken Sandwich + 4pc Nuggets + Jr. Fries + Drink ($5.00–$6.00) or TJ's Burrito Bowl ($4.49)",
-          "breakdownEn": "Crispy Chicken Sandwich + 4pc Nuggets + Jr. Fries + Drink ($5.00–$6.00) or TJ's Burrito Bowl ($4.49)"
+          "id": "us_na-hot-dog",
+          "title": "Hot dog + churro",
+          "titleEn": "Hot dog + churro",
+          "place": "Pujasera",
+          "placeEn": "Food court",
+          "items": [
+            { "id": "us_na-hot-dog-0", "name": "Hot dog dan soda", "nameEn": "Hot dog and soda", "price": 150 },
+            { "id": "us_na-hot-dog-1", "name": "1 churro", "nameEn": "1 churro", "price": 199 }
+          ]
         },
         {
-          "minPrice": 10,
-          "maxPrice": 25,
-          "title": "Chipotle Chicken Burrito Bowl (Double Rice & Beans Hack = 2 Meals)",
-          "titleEn": "Chipotle Chicken Bowl (Extra Rice, Beans & Tortilla on the Side = 2 Meals)",
-          "place": "Chipotle / Campus Fast Casual",
-          "breakdown": "Chicken Bowl ($9.50–$10.85) with free extra rice, extra black beans, fajita veggies, and side tortilla — splits into lunch and dinner!",
-          "breakdownEn": "Chicken Bowl ($9.50–$10.85) with free extra rice, extra black beans, fajita veggies, and side tortilla — splits into lunch and dinner!"
+          "id": "us_na-rice-bowl",
+          "title": "Nasi burrito",
+          "titleEn": "Burrito bowl",
+          "place": "Supermarket",
+          "placeEn": "Supermarket",
+          "items": [
+            { "id": "us_na-rice-bowl-0", "name": "1 paket nasi burrito siap panaskan", "nameEn": "1 ready-to-heat burrito bowl", "price": 449 }
+          ]
+        },
+        {
+          "id": "us_na-sandwich",
+          "title": "Paket roti lapis ayam",
+          "titleEn": "Chicken sandwich meal",
+          "place": "Gerai cepat saji",
+          "placeEn": "Fast food counter",
+          "items": [
+            { "id": "us_na-sandwich-0", "name": "Roti lapis ayam, 4 nugget, kentang dan minuman", "nameEn": "Chicken sandwich, 4 nuggets, fries and drink", "price": 600 }
+          ]
+        },
+        {
+          "id": "us_na-chicken",
+          "title": "Nasi ayam dan kacang hitam",
+          "titleEn": "Chicken and black bean bowl",
+          "place": "Kedai burrito",
+          "placeEn": "Burrito counter",
+          "items": [
+            { "id": "us_na-chicken-0", "name": "Nasi, ayam, kacang hitam dan sayur", "nameEn": "Rice, chicken, black beans and vegetables", "price": 1085 }
+          ]
         }
       ],
-      "cookOptions": [
+      "cook": [
         {
-          "minPrice": 2,
-          "maxPrice": 4,
-          "title": "Creamy Peanut Butter & Egg Ramen Upgrade",
-          "titleEn": "Creamy Peanut Butter & Egg Ramen Upgrade",
-          "ingredientsBreakdown": "1 pack Maruchan/Indomie ($0.50) + 2 Eggs ($0.70) + 1 tbsp Peanut Butter & Sriracha ($0.30) + Frozen Peas/Spinach ($0.50) = $2.00",
-          "ingredientsBreakdownEn": "1 pack Maruchan/Indomie ($0.50) + 2 Eggs ($0.70) + 1 tbsp Peanut Butter & Sriracha ($0.30) + Frozen Peas/Spinach ($0.50) = $2.00",
-          "stepsSummary": "Cook noodles in microwave or kettle, poach eggs in the hot broth, stir in peanut butter and chili sauce for instant Thai-style creamy noodles.",
-          "stepsSummaryEn": "Cook noodles in microwave or kettle, poach eggs in the hot broth, stir in peanut butter and chili sauce for instant Thai-style creamy noodles."
+          "id": "us_na-ramen",
+          "title": "Ramen telur saus kacang",
+          "titleEn": "Peanut butter egg ramen",
+          "items": [
+            { "id": "noodle-1", "name": "1 bungkus mi instan", "nameEn": "1 pack of instant noodles", "price": 50 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 70 },
+            { "id": "peanut-chili", "name": "1 sdm selai kacang dan saus cabai", "nameEn": "1 tbsp peanut butter and chili sauce", "price": 30 },
+            { "id": "frozen-peas", "name": "1 genggam kacang polong beku", "nameEn": "1 handful of frozen peas", "price": 50 }
+          ],
+          "steps": [
+            { "text": "Didihkan 350 ml air. Rebus kacang polong hingga matang sesuai petunjuk kemasan.", "textEn": "Boil 350 ml water. Cook the peas according to the package instructions." },
+            { "text": "Tambahkan mi dan telur kocok. Aduk sampai telur matang.", "textEn": "Add the noodles and beaten eggs. Stir until the eggs are fully set.", "seconds": 180 },
+            { "text": "Encerkan selai kacang dan saus cabai dengan sedikit kuah. Tuang kembali dan aduk.", "textEn": "Loosen the peanut butter and chili sauce with a little broth. Stir back into the noodles." }
+          ]
         },
         {
-          "minPrice": 5,
-          "maxPrice": 9,
-          "title": "Dorm Microwave Loaded Black Bean & Cheese Quesadilla / Rice Bowl",
-          "titleEn": "Dorm Microwave Loaded Black Bean, Egg & Cheese Rice Bowl (2 Servings)",
-          "ingredientsBreakdown": "1 can Black Beans ($0.99) + Microwave Jasmine Rice ($1.25) + 2 Eggs ($0.70) + Shredded Cheese & Salsa ($2.00) = $4.94",
-          "ingredientsBreakdownEn": "1 can Black Beans ($0.99) + Microwave Jasmine Rice ($1.25) + 2 Eggs ($0.70) + Shredded Cheese & Salsa ($2.00) = $4.94",
-          "stepsSummary": "Scramble eggs in a buttered mug for 90 seconds, layer over hot rice and seasoned black beans, top with melted cheese and salsa.",
-          "stepsSummaryEn": "Scramble eggs in a buttered mug for 90 seconds, layer over hot rice and seasoned black beans, top with melted cheese and salsa."
+          "id": "us_na-beans",
+          "title": "Nasi kacang hitam dan keju",
+          "titleEn": "Cheesy black bean rice bowl",
+          "items": [
+            { "id": "beans-can", "name": "1 kaleng kacang hitam", "nameEn": "1 can of black beans", "price": 99 },
+            { "id": "rice-pack", "name": "1 bungkus nasi melati siap panaskan", "nameEn": "1 pouch of microwave jasmine rice", "price": 125 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 70 },
+            { "id": "cheese-salsa", "name": "Keju parut dan salsa", "nameEn": "Shredded cheese and salsa", "price": 200 }
+          ],
+          "steps": [
+            { "text": "Panaskan nasi sesuai petunjuk kemasan. Tiriskan kacang hitam.", "textEn": "Heat the rice according to the package instructions. Drain the beans." },
+            { "text": "Kocok telur. Masak dengan kacang di wajan antilengket hingga telur matang.", "textEn": "Beat the eggs. Scramble with the beans in a nonstick pan until fully set.", "seconds": 180 },
+            { "text": "Sajikan di atas nasi panas. Tambahkan keju parut dan salsa.", "textEn": "Spoon over the hot rice. Top with cheese and salsa." }
+          ]
         },
         {
-          "minPrice": 10,
-          "maxPrice": 25,
-          "title": "3-Day Rotisserie Chicken & Veggie Stir-Fry Meal Prep",
-          "titleEn": "3-Day Rotisserie Chicken & Frozen Veggie Stir-Fry Prep",
-          "ingredientsBreakdown": "1 Grocery Rotisserie Chicken ($5.99) + 1 bag Frozen Stir-Fry Veggies ($1.99) + Rice ($1.50) + Soy Sauce ($1.00) = $10.48",
-          "ingredientsBreakdownEn": "1 Grocery Rotisserie Chicken ($5.99) + 1 bag Frozen Stir-Fry Veggies ($1.99) + Rice ($1.50) + Soy Sauce ($1.00) = $10.48",
-          "stepsSummary": "Shred the rotisserie chicken into 4 meal containers with steamed veggies and rice. Save the carcass to boil a rich soup!",
-          "stepsSummaryEn": "Shred the rotisserie chicken into 4 meal containers with steamed veggies and rice. Save the carcass to boil a rich soup!"
+          "id": "us_na-rotisserie",
+          "title": "Nasi ayam panggang dan sayur",
+          "titleEn": "Rotisserie chicken and vegetable rice",
+          "items": [
+            { "id": "chicken-roast", "name": "1 ayam panggang utuh", "nameEn": "1 rotisserie chicken", "price": 599 },
+            { "id": "veg-pack", "name": "1 bungkus sayur beku", "nameEn": "1 bag of frozen vegetables", "price": 199 },
+            { "id": "rice-bag", "name": "1 bungkus nasi", "nameEn": "1 pack of cooked rice", "price": 150 },
+            { "id": "soy", "name": "Kecap asin", "nameEn": "Soy sauce", "price": 100 }
+          ],
+          "steps": [
+            { "text": "Suwir daging ayam. Panaskan nasi sesuai petunjuk kemasan.", "textEn": "Shred the chicken. Heat the rice as directed on the package." },
+            { "text": "Masak sayur beku di wajan dengan sedikit air sesuai petunjuk kemasan.", "textEn": "Cook the frozen vegetables in a pan with a little water as directed on the package." },
+            { "text": "Tambahkan ayam suwir dan kecap asin. Aduk hingga panas merata dan sajikan dengan nasi.", "textEn": "Stir in the shredded chicken and soy sauce. Heat through and serve with the rice.", "seconds": 240 }
+          ]
         }
       ]
     },
     {
       "id": "uk_eu",
-      "name": "UK / Europe (Uni Halls)",
-      "nameEn": "UK / Europe (Uni Halls)",
+      "name": "Inggris / Eropa",
+      "nameEn": "UK / Europe",
       "shortName": "UK / Europe",
-      "flag": "🇬🇧",
       "country": "GLOBAL",
       "currency": "GBP",
       "currencySymbol": "£",
-      "minBudget": 2,
-      "maxBudget": 20,
-      "stepBudget": 1,
-      "defaultBudget": 5,
-      "costIndexLabel": "Uni Halls Budget (£2–£10/meal)",
-      "costIndexLabelEn": "Uni Halls Budget (£2–£10/meal)",
-      "description": "Tesco/Sainsbury's Meal Deals, Lidl/Aldi student staples, jacket potatoes, and one-pot pasta.",
-      "descriptionEn": "Tesco/Sainsbury's Meal Deals, Lidl/Aldi student staples, jacket potatoes, and one-pot pasta.",
+      "minBudget": 200,
+      "maxBudget": 2000,
+      "stepBudget": 100,
+      "defaultBudget": 500,
       "benchmarks": {
-        "noodlePack": 0.55,
-        "eggSingle": 0.3,
-        "tempehBlock": 2.0,
-        "greensBunch": 1.0,
-        "ricePortion": 0.4,
-        "streetMealMin": 3.5
+        "noodlePack": 55,
+        "eggSingle": 30,
+        "tempehBlock": 200,
+        "greensBunch": 100,
+        "ricePortion": 40,
+        "streetMealMin": 285
       },
-      "streetFoodOptions": [
+      "buy": [
         {
-          "minPrice": 2,
-          "maxPrice": 4,
-          "title": "Greggs Sausage Roll + Soup or Supermarket Bakery Grab",
-          "titleEn": "Greggs Sausage Roll + Hot Soup or Lidl Bakery Combo",
-          "place": "Greggs / Lidl Bakery",
-          "breakdown": "Greggs Sausage Roll (£1.25) + Tomato Soup (£1.60) = £2.85",
-          "breakdownEn": "Greggs Sausage Roll (£1.25) + Tomato Soup (£1.60) = £2.85"
+          "id": "uk_eu-sausage",
+          "title": "Pastri sosis + sup tomat",
+          "titleEn": "Sausage roll + tomato soup",
+          "place": "Toko roti",
+          "placeEn": "Bakery",
+          "items": [
+            { "id": "uk_eu-sausage-0", "name": "1 pastri sosis", "nameEn": "1 sausage roll", "price": 125 },
+            { "id": "uk_eu-sausage-1", "name": "1 porsi sup tomat", "nameEn": "1 serving of tomato soup", "price": 160 }
+          ]
         },
         {
-          "minPrice": 5,
-          "maxPrice": 20,
-          "title": "Tesco / Sainsbury's £3.60 Clubcard Meal Deal (Main + Snack + Drink)",
-          "titleEn": "Tesco / Sainsbury's £3.60 Clubcard Meal Deal (Triple Sandwich + Protein + Smoothie)",
-          "place": "Tesco Express / Sainsbury's Local",
-          "breakdown": "Chicken Triple Sandwich + Boiled Egg/Sushi Snack + Naked Smoothie = £3.60 with Clubcard",
-          "breakdownEn": "Chicken Triple Sandwich + Boiled Egg/Sushi Snack + Naked Smoothie = £3.60 with Clubcard"
+          "id": "uk_eu-meal-deal",
+          "title": "Paket roti lapis anggota",
+          "titleEn": "Member sandwich deal",
+          "place": "Supermarket dengan kartu anggota",
+          "placeEn": "Supermarket with loyalty card",
+          "items": [
+            { "id": "uk_eu-meal-deal-0", "name": "Roti lapis ayam, camilan telur dan minuman buah", "nameEn": "Chicken sandwich, egg snack and fruit smoothie", "price": 360 }
+          ]
         }
       ],
-      "cookOptions": [
+      "cook": [
         {
-          "minPrice": 2,
-          "maxPrice": 4,
-          "title": "Ultimate Cheesy Beans & Fried Egg on Toast",
-          "titleEn": "Ultimate Cheesy Baked Beans & Fried Egg on Toast",
-          "ingredientsBreakdown": "1 tin Baked Beans (£0.45 Aldi/Lidl) + 2 slices Toast (£0.20) + 2 Eggs (£0.60) + Cheddar (£0.50) = £1.75",
-          "ingredientsBreakdownEn": "1 tin Baked Beans (£0.45 Aldi/Lidl) + 2 slices Toast (£0.20) + 2 Eggs (£0.60) + Cheddar (£0.50) = £1.75",
-          "stepsSummary": "Heat beans with a knob of butter and black pepper, pile onto hot buttered toast, grate cheddar on top, and crown with a crispy fried egg.",
-          "stepsSummaryEn": "Heat beans with a knob of butter and black pepper, pile onto hot buttered toast, grate cheddar on top, and crown with a crispy fried egg."
+          "id": "uk_eu-toast",
+          "title": "Roti kacang panggang + telur",
+          "titleEn": "Cheesy beans and eggs on toast",
+          "items": [
+            { "id": "baked-beans", "name": "1 kaleng kacang panggang", "nameEn": "1 tin of baked beans", "price": 45 },
+            { "id": "bread-2", "name": "2 lembar roti", "nameEn": "2 slices of bread", "price": 20 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 60 },
+            { "id": "cheddar", "name": "Keju cheddar", "nameEn": "Cheddar cheese", "price": 50 }
+          ],
+          "steps": [
+            { "text": "Panggang roti di wajan kering hingga renyah. Sisihkan.", "textEn": "Toast the bread in a dry pan until crisp. Set aside.", "seconds": 120 },
+            { "text": "Panaskan kacang dan sausnya di wajan. Pecahkan telur di atasnya.", "textEn": "Heat the beans in their sauce in the pan. Crack the eggs on top." },
+            { "text": "Tutup dan masak hingga telur matang. Taburi keju, lalu sajikan di atas roti.", "textEn": "Cover and cook until the eggs set. Sprinkle with cheese and serve over the toast.", "seconds": 300 }
+          ]
         },
         {
-          "minPrice": 5,
-          "maxPrice": 20,
-          "title": "One-Pot Tuna Sweetcorn & Garlic Arrabbiata Pasta (3 Servings)",
-          "titleEn": "One-Pot Tuna, Sweetcorn & Chilli Tomato Pasta (3 Servings)",
-          "ingredientsBreakdown": "500g Pasta (£0.75) + 1 tin Chopped Tomatoes (£0.45) + 2 tins Tuna (£1.50) + Sweetcorn & Garlic (£1.00) = £3.70",
-          "ingredientsBreakdownEn": "500g Pasta (£0.75) + 1 tin Chopped Tomatoes (£0.45) + 2 tins Tuna (£1.50) + Sweetcorn & Garlic (£1.00) = £3.70",
-          "stepsSummary": "Simmer garlic and chilli in tinned tomatoes, toss in cooked pasta, drained tuna, and sweetcorn. High-protein student staple for 3 meals!",
-          "stepsSummaryEn": "Simmer garlic and chilli in tinned tomatoes, toss in cooked pasta, drained tuna, and sweetcorn. High-protein student staple for 3 meals!"
+          "id": "uk_eu-pasta",
+          "title": "Pasta tuna jagung",
+          "titleEn": "Tuna and sweetcorn pasta",
+          "items": [
+            { "id": "pasta-500", "name": "500 g pasta", "nameEn": "500 g pasta", "price": 75 },
+            { "id": "tomatoes-can", "name": "1 kaleng tomat cincang", "nameEn": "1 tin of chopped tomatoes", "price": 45 },
+            { "id": "tuna-2", "name": "2 kaleng tuna", "nameEn": "2 tins of tuna", "price": 150 },
+            { "id": "corn-garlic", "name": "Jagung manis dan bawang putih", "nameEn": "Sweetcorn and garlic", "price": 100 }
+          ],
+          "steps": [
+            { "text": "Rebus pasta sesuai petunjuk kemasan. Tiriskan dan simpan sedikit air rebusan.", "textEn": "Boil the pasta as directed on the packet. Drain, reserving a little cooking water." },
+            { "text": "Masak tomat, bawang cincang dan jagung sampai saus mengental dan jagung matang.", "textEn": "Simmer the tomatoes, chopped garlic and corn until the corn is tender and the sauce thickens.", "seconds": 420 },
+            { "text": "Aduk tuna yang ditiriskan dan pasta ke dalam saus. Tambahkan air rebusan bila perlu. Panaskan merata.", "textEn": "Fold the drained tuna and pasta into the sauce, adding cooking water as needed. Heat through.", "seconds": 120 }
+          ]
         }
       ]
     },
     {
       "id": "asia_global",
-      "name": "Asia / Global International Dorm",
-      "nameEn": "Asia / Global International Dorm",
+      "name": "Asia / Internasional",
+      "nameEn": "Asia / International",
       "shortName": "Asia / Global",
-      "flag": "🌏",
       "country": "GLOBAL",
       "currency": "USD",
       "currencySymbol": "$",
-      "minBudget": 2,
-      "maxBudget": 20,
-      "stepBudget": 1,
-      "defaultBudget": 5,
-      "costIndexLabel": "Global Student ($2–$8/meal)",
-      "costIndexLabelEn": "Global Student ($2–$8/meal)",
-      "description": "7-Eleven / FamilyMart konbini hacks, rice cooker meals, and night market street eats.",
-      "descriptionEn": "7-Eleven / FamilyMart konbini hacks, rice cooker meals, and night market street eats.",
+      "minBudget": 200,
+      "maxBudget": 2000,
+      "stepBudget": 100,
+      "defaultBudget": 500,
       "benchmarks": {
-        "noodlePack": 0.6,
-        "eggSingle": 0.25,
-        "tempehBlock": 1.0,
-        "greensBunch": 0.8,
-        "ricePortion": 0.4,
-        "streetMealMin": 2.0
+        "noodlePack": 60,
+        "eggSingle": 25,
+        "tempehBlock": 100,
+        "greensBunch": 80,
+        "ricePortion": 40,
+        "streetMealMin": 390
       },
-      "streetFoodOptions": [
+      "buy": [
         {
-          "minPrice": 2,
-          "maxPrice": 4,
-          "title": "7-Eleven / FamilyMart Onigiri + Soft-Boiled Egg + Oden Broth",
-          "titleEn": "7-Eleven / FamilyMart Onigiri + Ajitsuke Egg + Hot Oden Soup",
-          "place": "7-Eleven / FamilyMart / Lawson",
-          "breakdown": "1 Salmon/Tuna Mayo Onigiri ($1.20) + 2 Seasoned Eggs ($1.20) + 2 Oden Skewers with Free Broth ($1.50) = $3.90",
-          "breakdownEn": "1 Salmon/Tuna Mayo Onigiri ($1.20) + 2 Seasoned Eggs ($1.20) + 2 Oden Skewers with Free Broth ($1.50) = $3.90"
+          "id": "asia_global-onigiri",
+          "title": "Onigiri, telur + oden",
+          "titleEn": "Onigiri, eggs + oden",
+          "place": "Minimarket",
+          "placeEn": "Convenience store",
+          "items": [
+            { "id": "asia_global-onigiri-0", "name": "1 onigiri tuna", "nameEn": "1 tuna rice ball", "price": 120 },
+            { "id": "asia_global-onigiri-1", "name": "2 telur bumbu", "nameEn": "2 seasoned eggs", "price": 120 },
+            { "id": "asia_global-onigiri-2", "name": "2 tusuk oden dan kuah", "nameEn": "2 oden skewers in broth", "price": 150 }
+          ]
         },
         {
-          "minPrice": 5,
-          "maxPrice": 20,
-          "title": "Campus Canteen Hainanese Chicken Rice / Bento Set + Iced Tea",
-          "titleEn": "Campus Canteen Roasted Chicken Rice / Katsu Don + Drink",
-          "place": "University Canteen / Hawker Center",
-          "breakdown": "Roasted Chicken Rice with Bok Choy & Soup ($3.50–$4.50) + Soy Milk ($1.00) = ~$5.00",
-          "breakdownEn": "Roasted Chicken Rice with Bok Choy & Soup ($3.50–$4.50) + Soy Milk ($1.00) = ~$5.00"
+          "id": "asia_global-chicken-rice",
+          "title": "Nasi ayam + susu kedelai",
+          "titleEn": "Chicken rice + soy milk",
+          "place": "Kantin kampus",
+          "placeEn": "Campus canteen",
+          "items": [
+            { "id": "asia_global-chicken-rice-0", "name": "Nasi ayam panggang, pakcoy dan kuah", "nameEn": "Roasted chicken rice, bok choy and soup", "price": 450 },
+            { "id": "asia_global-chicken-rice-1", "name": "Susu kedelai", "nameEn": "Soy milk", "price": 100 }
+          ]
         }
       ],
-      "cookOptions": [
+      "cook": [
         {
-          "minPrice": 2,
-          "maxPrice": 4,
-          "title": "Kujirai-Style Cheese & Egg Skillet Ramyun",
-          "titleEn": "Kujirai-Style Cheese & Poached Egg Skillet Ramyun",
-          "ingredientsBreakdown": "1 pack Shin/Jin Ramyun or Indomie ($0.80) + 1 Egg ($0.25) + 1 slice American Cheese ($0.30) + Green Onion ($0.20) = $1.55",
-          "ingredientsBreakdownEn": "1 pack Shin/Jin Ramyun or Indomie ($0.80) + 1 Egg ($0.25) + 1 slice American Cheese ($0.30) + Green Onion ($0.20) = $1.55",
-          "stepsSummary": "Boil noodles in half the water with half the soup packet, crack an egg in the center, lay a cheese slice on top, and cover for 1 minute.",
-          "stepsSummaryEn": "Boil noodles in half the water with half the soup packet, crack an egg in the center, lay a cheese slice on top, and cover for 1 minute."
+          "id": "asia_global-ramyun",
+          "title": "Ramyun telur keju",
+          "titleEn": "Cheese and egg ramyun",
+          "items": [
+            { "id": "ramyun-1", "name": "1 bungkus ramyun", "nameEn": "1 pack of ramyun", "price": 80 },
+            { "id": "egg-1", "name": "1 butir telur", "nameEn": "1 egg", "price": 25 },
+            { "id": "cheese-1", "name": "1 lembar keju", "nameEn": "1 slice of cheese", "price": 30 },
+            { "id": "scallion-1", "name": "1 batang daun bawang", "nameEn": "1 scallion", "price": 20 }
+          ],
+          "steps": [
+            { "text": "Didihkan 200 ml air di wajan. Masukkan mi dan separuh bumbu.", "textEn": "Bring 200 ml water to a boil in a pan. Add noodles and half the seasoning.", "seconds": 120 },
+            { "text": "Pecahkan telur di tengah mi. Tutup dan masak hingga telur matang. Tambah air bila perlu.", "textEn": "Crack the egg into the center. Cover and cook until fully set, adding water as needed.", "seconds": 240 },
+            { "text": "Letakkan keju di atas mi. Taburi daun bawang iris dan tutup sebentar agar keju meleleh.", "textEn": "Top with cheese and sliced scallion. Cover briefly to melt the cheese.", "seconds": 30 }
+          ]
         },
         {
-          "minPrice": 5,
-          "maxPrice": 20,
-          "title": "Whole Tomato, Egg & Sausage Rice Cooker Claypot Rice (2-3 Meals)",
-          "titleEn": "Viral Whole Tomato, Sausage & Egg Rice Cooker Meal (2-3 Meals)",
-          "ingredientsBreakdown": "2 cups Rice ($0.80) + 1 large Tomato ($0.50) + 2 Sausages ($1.50) + Frozen Corn/Peas ($0.80) + 2 Eggs ($0.50) = $4.10",
-          "ingredientsBreakdownEn": "2 cups Rice ($0.80) + 1 large Tomato ($0.50) + 2 Sausages ($1.50) + Frozen Corn/Peas ($0.80) + 2 Eggs ($0.50) = $4.10",
-          "stepsSummary": "Place a whole cored tomato in the center of washed rice with diced sausage, peas, soy sauce, and sesame oil. Cook, then mash and mix!",
-          "stepsSummaryEn": "Place a whole cored tomato in the center of washed rice with diced sausage, peas, soy sauce, and sesame oil. Cook, then mash and mix!"
+          "id": "asia_global-tomato-rice",
+          "title": "Nasi tomat sosis",
+          "titleEn": "Tomato and sausage rice",
+          "items": [
+            { "id": "rice-2", "name": "2 gelas beras", "nameEn": "2 cups of rice", "price": 80 },
+            { "id": "tomato-1", "name": "1 tomat besar", "nameEn": "1 large tomato", "price": 50 },
+            { "id": "sausage-2", "name": "2 sosis", "nameEn": "2 sausages", "price": 150 },
+            { "id": "frozen-corn", "name": "1 genggam jagung dan kacang polong beku", "nameEn": "1 handful of frozen corn and peas", "price": 80 },
+            { "id": "egg-2", "name": "2 butir telur", "nameEn": "2 eggs", "price": 50 }
+          ],
+          "steps": [
+            { "text": "Cuci beras dan isi air sesuai takaran penanak nasi. Potong tomat dan iris sosis.", "textEn": "Rinse the rice and add water to the rice cooker mark. Chop the tomato and slice the sausages." },
+            { "text": "Tambahkan tomat, sosis, jagung dan kacang polong. Jalankan siklus masak sampai nasi dan sosis matang.", "textEn": "Add the tomato, sausages, corn and peas. Run the cooking cycle until the rice and sausages are fully cooked." },
+            { "text": "Orak-arik telur di wajan antilengket sampai matang. Hancurkan tomat di dalam nasi dan aduk bersama telur.", "textEn": "Scramble the eggs in a nonstick pan until fully set. Mash the tomato into the rice and stir in the eggs.", "seconds": 180 }
+          ]
         }
       ]
     }

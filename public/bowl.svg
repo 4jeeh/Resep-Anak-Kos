@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 6 50 51" fill="none">
+
+  <!-- Steam wisps -->
+  <path d="M22 19C20.5 16.5 23.5 14.5 22 12" stroke="#D2142A" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M31 17.5C29.5 15 32.5 13 31 10.5" stroke="#D2142A" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Chopsticks -->
+  <path d="M34 31L53 16" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M37 33L55 23" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+  <!-- Noodles dome -->
+  <path d="M16 32C16 25.5 23 22 32 22C41 22 48 25.5 48 32Z" fill="#FFFDF7" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M20 29C22.5 26.5 25.5 26.5 28 29C30.5 31 33.5 31 36 29C38.5 26.5 41.5 26.5 44 29" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Green scallion accent -->
+  <circle cx="27" cy="25.5" r="2" fill="#00893A"/>
+  <circle cx="35.5" cy="26" r="1.8" fill="#00893A"/>
+  <!-- Red noodle bowl -->
+  <path d="M13 32H51C51 43 43.2 50 32 50C20.8 50 13 43 13 32Z" fill="#D2142A" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Decorative cream stripe on bowl -->
+  <path d="M16.5 37.5H47.5" stroke="#FFFDF7" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Bowl base -->
+  <rect x="24" y="50" width="16" height="4" rx="2" fill="#1E293B"/>
+</svg>

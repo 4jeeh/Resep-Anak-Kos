@@ -1,147 +1,92 @@
-/**
- * @fileoverview Hook: useAudioTimer
- * 3-minute retro instant noodle countdown timer with native Web Audio API
- * synthesized chiptune/analog alarm bleeps (zero external audio dependencies).
- */
+import { useEffect, useRef, useState } from 'react'
+import { secondsLeft } from '../domain/inputs.js'
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+function alarm(ctx) {
+  for (const [index, note] of [523, 659, 784, 1047, 784, 1047].entries()) {
+    const osc = ctx.createOscillator()
+    const volume = ctx.createGain()
+    const start = ctx.currentTime + index * 0.16
+    osc.type = 'triangle'
+    osc.frequency.value = note
+    volume.gain.setValueAtTime(0.16, start)
+    volume.gain.exponentialRampToValueAtTime(0.001, start + 0.14)
+    osc.connect(volume).connect(ctx.destination)
+    osc.start(start)
+    osc.stop(start + 0.15)
+  }
+}
 
-export function useAudioTimer(defaultSeconds = 180) {
-  const [totalSeconds, setTotalSeconds] = useState(defaultSeconds);
-  const [secondsLeft, setSecondsLeft] = useState(defaultSeconds);
-  const [isRunning, setIsRunning] = useState(false);
-  const [isFinished, setIsFinished] = useState(false);
-  const [activeRecipeTitle, setActiveRecipeTitle] = useState('');
-  const audioCtxRef = useRef(null);
+export function useAudioTimer() {
+  const [state, set] = useState({ total: 180, left: 180, until: 0, title: '' })
+  const audio = useRef(null)
+  const [silent, setSilent] = useState(false)
 
-  const getAudioContext = useCallback(() => {
-    if (typeof window === 'undefined') return null;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!audioCtxRef.current) {
-      audioCtxRef.current = new AudioCtx();
-    }
-    if (audioCtxRef.current.state === 'suspended') {
-      audioCtxRef.current.resume().catch(() => {});
-    }
-    return audioCtxRef.current;
-  }, []);
-
-  /**
-   * Plays a short retro click/beep when starting or pausing.
-   */
-  const playClickBeep = useCallback(
-    (freq = 660) => {
-      try {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.09);
-      } catch {
-        // Ignore if audio blocked
-      }
-    },
-    [getAudioContext]
-  );
-
-  /**
-   * Plays a cheerful retro 4-note Indomie-ready alarm melody when timer hits 00:00.
-   */
-  const playAlarmMelody = useCallback(() => {
+  async function enableAudio(preview = false) {
     try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5]; // C5 E5 G5 C6 G5 C6
-      notes.forEach((freq, idx) => {
-        const startTime = ctx.currentTime + idx * 0.14;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, startTime);
-        gain.gain.setValueAtTime(0.16, startTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.12);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + 0.12);
-      });
+      const ctx = (audio.current ??= new AudioContext())
+      await ctx.resume()
+      if (preview) alarm(ctx)
+      setSilent(false)
     } catch {
-      // Ignore if audio blocked
+      setSilent(true)
     }
-  }, [getAudioContext]);
-
+  }
+  useEffect(
+    () => () => {
+      audio.current?.close()
+    },
+    []
+  )
   useEffect(() => {
-    if (!isRunning) return undefined;
-
-    const interval = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          setIsRunning(false);
-          setIsFinished(true);
-          playAlarmMelody();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [isRunning, playAlarmMelody]);
-
-  const startTimer = useCallback(
-    (customSeconds, recipeTitle = '') => {
-      if (typeof customSeconds === 'number' && customSeconds > 0) {
-        setTotalSeconds(customSeconds);
-        setSecondsLeft(customSeconds);
-      } else if (secondsLeft === 0) {
-        setSecondsLeft(totalSeconds);
+    if (!state.until) return
+    function tick() {
+      const left = secondsLeft(state.until)
+      if (!left) {
+        clearInterval(interval)
+        document.removeEventListener('visibilitychange', tick)
+        if (audio.current?.state === 'running') alarm(audio.current)
+        else setSilent(true)
       }
-      if (recipeTitle) {
-        setActiveRecipeTitle(recipeTitle);
-      }
-      setIsFinished(false);
-      setIsRunning(true);
-      playClickBeep(880);
-    },
-    [playClickBeep, secondsLeft, totalSeconds]
-  );
-
-  const pauseTimer = useCallback(() => {
-    setIsRunning(false);
-    playClickBeep(440);
-  }, [playClickBeep]);
-
-  const resetTimer = useCallback(
-    (newDurationSeconds) => {
-      const target = typeof newDurationSeconds === 'number' ? newDurationSeconds : totalSeconds;
-      setIsRunning(false);
-      setIsFinished(false);
-      setTotalSeconds(target);
-      setSecondsLeft(target);
-      playClickBeep(520);
-    },
-    [playClickBeep, totalSeconds]
-  );
-
+      set((v) =>
+        v.until === state.until && v.left !== left ? { ...v, left, until: left ? v.until : 0 } : v
+      )
+    }
+    const interval = setInterval(tick, 250)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [state.until])
+  function start(seconds = state.left || state.total, title = state.title) {
+    enableAudio()
+    set({
+      title,
+      started: true,
+      until: Date.now() + seconds * 1000,
+      left: seconds,
+      total: title === state.title && seconds === state.left ? state.total : seconds
+    })
+  }
+  const pause = () => set({ ...state, left: secondsLeft(state.until), until: 0 })
+  const reset = (seconds) =>
+    set({
+      total: seconds || state.total,
+      left: seconds || state.total,
+      until: 0,
+      title: seconds ? '' : state.title
+    })
+  const display = [Math.floor(state.left / 60), state.left % 60]
+    .map((n) => String(n).padStart(2, '0'))
+    .join(':')
   return {
-    secondsLeft,
-    totalSeconds,
-    isRunning,
-    isFinished,
-    activeRecipeTitle,
-    setActiveRecipeTitle,
-    startTimer,
-    pauseTimer,
-    resetTimer,
-    playAlarmMelody
-  };
+    ...state,
+    start,
+    pause,
+    reset,
+    display,
+    silent,
+    preview: () => enableAudio(true),
+    active: !!state.started
+  }
 }

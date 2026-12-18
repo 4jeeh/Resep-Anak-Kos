@@ -6,5 +6,11 @@ import App from './App.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .register('/sw.js', { updateViaCache: 'none' })
+    .catch(() => window.dispatchEvent(new Event('offline-cache-error')))
+}

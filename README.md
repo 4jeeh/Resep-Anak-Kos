@@ -1,188 +1,126 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="64" alt="Dorm Chef icon" />
+<img src="public/favicon.svg" width="64" alt="Logo Resep Anak Kos" />
 
-<h1>Dorm Chef (Resep Anak Kos)</h1>
+<h1>Resep Anak Kos</h1>
 
 <p>
-  Bilingual Indonesian and English student meal planner and AI cooking assistant grounded in 9 regional cost-of-living indexes with a 115-recipe offline fallback.
+  Perbandingan biaya beli makanan dan masak sendiri untuk anak kos di 9 wilayah, lengkap dengan 115 resep dua bahasa, timer memasak, dan dukungan luring.
 </p>
 
 <p>
-  <a href="package.json"><img src="https://img.shields.io/badge/Version-1.0.0-D2142A?style=flat-square" alt="Version 1.0.0" /></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Versi-1.0.0-D2142A?style=flat-square" alt="Versi 1.0.0" /></a>
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.2-00893A?style=flat-square&logo=react&logoColor=white" alt="React 19.2" /></a>
   <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-8.0-FBCF0A?style=flat-square&logo=vite&logoColor=1E293B" alt="Vite 8.0" /></a>
-  <a href="https://aistudio.google.com/"><img src="https://img.shields.io/badge/AI-Gemini_2.5_Flash-4285F4?style=flat-square&logo=google&logoColor=white" alt="Gemini 2.5 Flash" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1E293B?style=flat-square" alt="License MIT" /></a>
+  <a href="#pengujian"><img src="https://img.shields.io/badge/Tes-65_unit_%2B_smoke-16A34A?style=flat-square" alt="65 unit test dan smoke lulus" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-1E293B?style=flat-square" alt="Lisensi MIT" /></a>
 </p>
 
 <p>
-  <a href="#features">Features</a> &middot;
-  <a href="#architecture">Architecture</a> &middot;
-  <a href="#regional-cost-index">Regional Index</a> &middot;
-  <a href="#tech-stack">Tech Stack</a> &middot;
-  <a href="#quickstart">Quickstart</a> &middot;
-  <a href="#project-structure">Project Structure</a> &middot;
-  <a href="#license">License</a>
+  <a href="#menjalankan-aplikasi">Instalasi</a> &middot;
+  <a href="#fitur">Fitur</a> &middot;
+  <a href="#aturan-harga">Aturan Harga</a> &middot;
+  <a href="#privasi-dan-gemini">Privasi &amp; Gemini</a> &middot;
+  <a href="#arsitektur">Arsitektur</a> &middot;
+  <a href="#pengujian">Pengujian</a> &middot;
+  <a href="#lisensi">Lisensi</a>
 </p>
 
 </div>
 
-Dorm Chef (`Resep Anak Kos`) helps boarding-house (`anak kos`) and college dorm students plan meals around tight end-of-month budgets. Every query uses local street-food and grocery prices across nine student regions, backed by an automatic offline fallback so the app keeps working without an API key or after free-tier quotas run out.
+Bandingkan biaya beli makanan dengan biaya memasak untuk sekali makan. Pilih daerah, ketuk nominal anggaran, lalu centang bahan yang sudah tersedia. Aplikasi menghitung sisa uang, menampilkan rincian belanja, dan menyediakan panduan memasak dengan timer.
 
-## Features
+Contoh di Jogja/Solo dengan anggaran **Rp5.000** dan harga yang tersimpan di aplikasi
 
-| Tab | Component | Behavior |
-| :--- | :--- | :--- |
-| Menu Darurat | `src/components/tabs/MenuDarurat.jsx` | Searchable catalog of 115 bilingual survival recipes with regional filtering and custom user recipes |
-| Gacha Saldo | `src/components/tabs/GachaSaldo.jsx` | Regional budget slider returning two options per balance: Buy Ready-to-Eat Nearby (local street-food pricing) and Cook in Your Dorm (itemized retail ingredients and steps) |
-| Dukun Dapur | `src/components/tabs/DukunDapur.jsx` | Regionally grounded chat assistant powered by Gemini 2.5 Flash through `/api/chef` with quick prompts |
+| Bahan di kos | Beli jadi | Masak sendiri |
+| --- | --- | --- |
+| Belum ada | Kurang Rp2.000 | Kurang Rp1.000 |
+| 1 telur | Kurang Rp2.000 | Mi dok-dok Rp4.000, sisa Rp1.000 |
+| Mi instan, telur dan cabai untuk satu resep | Kurang Rp2.000 | Tidak perlu belanja |
 
-- `useRegionCookie.js` syncs the active region and Indonesian/English language toggle across `document.cookie` and `localStorage`, paired with a native `<dialog>` regional picker (`RegionModal.jsx`).
-- A built-in 3-minute instant noodle timer (`CookingTimer.jsx` and `useAudioTimer.js`) runs directly from the header.
-- Users can optionally enter their own Google AI Studio key inside `ApiKeyModal.jsx`; the key stays in the browser's `localStorage` and is never bundled in the build.
+Harga adalah perkiraan per paket atau takaran dalam data. Harga warung, ukuran kemasan, biaya energi dan ketersediaan bahan bisa berbeda. Periksa rincian sebelum berbelanja.
 
-## Architecture
+## Menjalankan aplikasi
 
-Client code never bundles a Gemini API key. Requests go to `/api/chef`, which runs as a Vercel Serverless Function in production (`api/chef.js`) and through a matching local Vite middleware adapter (`vite.config.js`) during `npm run dev` and `npm run preview`.
+Gunakan Node.js 22.13 atau lebih baru. Node.js 24 LTS disarankan. Contoh perintah berikut memakai PowerShell di Windows. Di macOS atau Linux, gunakan `npm` sebagai pengganti `npm.cmd`.
 
-```mermaid
-flowchart TD
-    subgraph Browser ["Browser Client (React 19 + Vite 8)"]
-        UI["Dorm Chef UI"]
-        State["Cookie + localStorage (user_region, user_lang)"]
-        UI -->|"POST /api/chef"| Gateway["Serverless Gateway (/api/chef.js)"]
-    end
-
-    subgraph Server ["API Gateway (/api/chef.js)"]
-        Gateway --> Limit{"IP Rate Limiter (5 req/min/IP)"}
-        Limit -->|"Allowed"| Guard["16 KB Body Cap + Prompt Sanitizer"]
-        Guard --> Key["process.env.GEMINI_API_KEY"]
-        Key --> Gemini["Google Gemini 2.5 Flash"]
-        Limit -->|"Rate Limited"| Fallback["115-Recipe Regional Offline Matrix"]
-        Gemini -->|"Missing Key / Quota Exhausted"| Fallback
-        Gemini -->|"Grounded Response"| Out["Dual-Solution JSON / Chat Reply"]
-    end
-
-    Out --> UI
-    Fallback --> UI
+```powershell
+npm.cmd ci
+npm.cmd run dev
 ```
 
-### Security and Cost Controls
+Buka alamat lokal yang ditampilkan Vite. Aplikasi bisa digunakan tanpa akun dan tanpa kunci API. Untuk mencoba versi produksi dengan penyimpanan luring, jalankan kedua perintah berikut dari direktori proyek.
 
-1. The client bundle reads no `VITE_*` API key; `GEMINI_API_KEY` remains server-only in `process.env`.
-2. `api/chef.js` caps request payloads at `16 KB`, strips control characters, and filters common prompt-injection patterns before assembling the regional prompt.
-3. `src/utils/rateLimiter.js` limits public traffic to `5 requests/minute/IP` via `x-forwarded-for`.
-4. When `GEMINI_API_KEY` is unset, rate-limited, or over quota, the gateway falls back to `src/data/regionalData.json` and `src/data/defaultRecipes.json` without error popups.
-
-## Regional Cost Index
-
-Baseline prices defined in `src/data/regionalData.json`:
-
-| Region ID | Area | Currency | Min Street Meal | Noodle Pack | Single Egg |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| `jogja_solo` | Jogja / Solo / Jateng | IDR | Rp 7,000 | Rp 3,500 | Rp 2,000 |
-| `jabodetabek` | Jabodetabek (Jakarta, Depok, Tangsel, Bekasi, Bogor) | IDR | Rp 10,000 | Rp 3,500 | Rp 2,500 |
-| `bandung` | Bandung / Jatinangor / Jabar | IDR | Rp 8,000 | Rp 3,500 | Rp 2,500 |
-| `surabaya_malang` | Surabaya / Malang / Jatim | IDR | Rp 8,000 | Rp 3,500 | Rp 2,500 |
-| `medan` | Medan / Padang / Sumatera | IDR | Rp 9,000 | Rp 3,500 | Rp 2,500 |
-| `makassar_bali` | Makassar / Bali / Luar Jawa | IDR | Rp 6,000 | Rp 3,500 | Rp 2,500 |
-| `us_na` | US / North America (College Dorm) | USD | $3.50 | $0.50 | $0.35 |
-| `uk_eu` | UK / Europe (Uni Halls) | GBP | £3.50 | £0.55 | £0.30 |
-| `asia_global` | Asia / Global International Dorm | USD | $2.00 | $0.60 | $0.25 |
-
-## Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| Frontend | React `19.2.5`, Vite `8.0.10`, Tailwind CSS `3.4.19`, `lucide-react` `1.14.0` |
-| AI & Serverless API | `@google/generative-ai` `0.24.1` (`gemini-2.5-flash`), Vercel Serverless Function (`api/chef.js`), local Vite API adapter |
-| Deployment & Containers | Vercel (`vercel.json`) and multi-stage `Dockerfile` (`node:20-alpine` + `nginx:alpine` on port `8080`) |
-| Quality & Load Testing | ESLint `10.2.1`, `k6` load/stress/spike script (`k6-test.js`) |
-
-## Quickstart
-
-### Local Development
-
-```bash
-# 1. Clone and install dependencies
-git clone https://github.com/4jeeh/Resep-Anak-Kos.git
-cd Resep-Anak-Kos
-npm install
-
-# 2. Optional: configure server-side Gemini API key (offline mode works without it)
-cp .env.example .env
-# Edit .env and set GEMINI_API_KEY=...
-
-# 3. Start the dev server (includes the local /api/chef middleware)
-npm run dev
-
-# 4. Lint and build for production
-npm run lint
-npm run build
-npm run preview
+```powershell
+npm.cmd run build
+npm.cmd run preview -- --host 127.0.0.1
 ```
 
-### Docker (Static Build via Nginx)
+Kunjungi halaman sekali saat terhubung ke internet. Setelah service worker selesai memasang cache, muat ulang dengan koneksi dimatikan. Fitur luring perlu HTTPS atau localhost. Mode pengembangan tidak memasang service worker. Tutup seluruh tab aplikasi untuk mengaktifkan versi baru jika masih ada versi lama yang berjalan.
 
-```bash
-docker build -t dorm-chef .
-docker run -p 8080:8080 dorm-chef
+## Fitur
+
+- **Anggaran** menghitung pilihan untuk sembilan wilayah. Buka baris beli atau masak untuk memeriksa harga setiap item. Jika dana kurang, aplikasi menghitung selisih dari pilihan termurah.
+- **Resep** memuat 115 resep bawaan dengan bahan, alat, waktu dan langkah dalam bahasa Indonesia dan Inggris. Cari beberapa bahan sekaligus, misalnya `telur, nasi`. Saring menurut daerah, anggaran atau resep sendiri. Resep buatan pengguna disimpan sesuai bahasa saat ditulis.
+- **Memasak** menyediakan daftar bahan, panduan per langkah dan timer. Timer tetap berjalan saat pindah tab di aplikasi. Muat ulang halaman akan menghentikannya. Browser yang menangguhkan halaman atau membatasi audio dapat menunda bunyi alarm.
+- **Tanya** mencari resep dan menghitung nominal dari data lokal. Pertanyaan bahan mengikuti batas anggaran aktif. Nominal eksplisit di pesan berlaku untuk jawaban itu saja. Centang stok lewat Anggaran untuk hasil yang paling konsisten.
+- **Pengaturan** menyediakan pilihan bahasa dan akses opsional ke Gemini untuk tips memasak.
+
+## Aturan harga
+
+Data paket berada di [regionalData.json](src/data/regionalData.json). Setiap item memiliki ID, nama dalam dua bahasa dan harga bilangan bulat. IDR dihitung dalam rupiah, USD dalam sen dan GBP dalam penny. Nominal dan harga tidak diambil dari teks jawaban model.
+
+1. Jumlahkan harga setiap item. Untuk masakan, abaikan bahan yang tersedia dalam jumlah cukup. Aplikasi tidak membagi harga kemasan jika jumlahnya kurang.
+2. Singkirkan setiap paket yang melampaui anggaran. Nilai nol sah, termasuk untuk masakan yang bahannya sudah lengkap.
+3. Utamakan masakan tanpa belanja, lalu yang menggunakan paling banyak bahan yang dimiliki. Jika jumlahnya sama, pilih paket dengan harga tertinggi yang masih terjangkau. Aturan harga yang sama berlaku untuk pilihan beli.
+4. Bandingkan biaya dan hitung sisa uang. Jika satu kategori tidak punya pilihan, tampilkan kekurangannya.
+
+Biaya resep di [defaultRecipes.json](src/data/defaultRecipes.json) adalah estimasi untuk resep utuh. Nilai `costIdr`, `costUsd` dan `costGbp` disimpan dalam satuan mata uang utama untuk kompatibilitas, kemudian dinormalisasi oleh `recipePrice`. Filter anggaran melewati resep yang belum memiliki harga dalam mata uang yang dipilih. Aplikasi tidak mengonversi kurs secara otomatis.
+
+## Privasi dan Gemini
+
+Daerah dan bahasa disimpan melalui cookie dan penyimpanan browser. Data lama di `custom_recipes`, `my_recipes`, `dukun_chat` dan `dorm_chef_byok` tetap dikenali. Jika data daftar rusak, aplikasi membaca entri yang valid dan membuat cadangan lokal sebelum menulis ulang. Anggaran dan stok per daerah berlaku selama halaman terbuka. Menghapus data situs juga menghapus resep pribadi, riwayat dan cache luring.
+
+Gemini mati saat halaman dibuka. Untuk memakai kunci server, salin [contoh konfigurasi](.env.example) ke `.env.local`, isi `GEMINI_API_KEY` dan jalankan ulang Vite. `GEMINI_MODEL` dapat disesuaikan dengan model yang tersedia di akun. Jangan gunakan awalan `VITE_` untuk rahasia. Di aplikasi, aktifkan tips Gemini melalui Pengaturan.
+
+Pengguna juga dapat mengisi kunci pribadi. Secara bawaan kunci hanya berada di memori. Opsi simpan menaruhnya di localStorage tanpa enkripsi. Hindari pilihan ini di perangkat bersama. Kunci yang pernah disimpan perlu dipilih lagi setelah halaman dimuat ulang dan dapat dihapus di Pengaturan.
+
+Saat fitur aktif, permintaan tips dapat meneruskan pertanyaan, potongan riwayat dan kunci yang dipakai melalui server aplikasi ke Google. Biaya penyedia bisa berlaku. Jangan masukkan rahasia ke dalam percakapan. Jika koneksi, kuota, kunci atau respons bermasalah, aplikasi menggunakan jawaban lokal. Service worker hanya menyimpan berkas statis aplikasi.
+
+## Arsitektur
+
+| Lokasi | Tanggung jawab |
+| --- | --- |
+| `src/features`, `src/ui`, `src/styles` | Layar React, kontrol bersama, tampilan responsif |
+| `src/domain` | Perbandingan biaya, input, pencarian dan jawaban lokal |
+| `src/hooks`, `src/storage` | Timer, preferensi, validasi dan penyimpanan |
+| `src/services` | Permintaan HTTP dan validasi balasan |
+| `server`, `api/chef.js`, `vite.config.js` | Handler bersama, adaptor produksi dan Vite, pembatas permintaan, Gemini |
+| `scripts/offline.js` | Pembuatan service worker dan versi cache berdasarkan isi berkas setelah build |
+
+`GET /api/chef` mengembalikan status layanan. `POST /api/chef` menerima JSON hingga 16 KiB. Mode `chat`, `gacha` dan `moderate` tetap tersedia. Klien lama mengirim `budget` dalam satuan utama, misalnya `2.85` untuk £2,85. Biaya numerik hasil perhitungan memakai satuan terkecil. Pilihan yang tidak terjangkau bernilai `null`. Contoh permintaan perbandingan lokal
+
+```json
+{ "mode": "gacha", "region": "jogja_solo", "lang": "id", "budget": 5000, "owned": ["egg-1"] }
 ```
 
-### Vercel Deployment
+Gemini memerlukan `allowAI: true` dan jenis permintaan yang sesuai. Pembatas bekerja per alamat dan proses selama 60 detik, dengan kuota terpisah untuk kunci server (5) dan pribadi (20). Permintaan yang melewati kuota tetap mendapat hasil lokal. Pada konfigurasi lintas instans, tambahkan pembatas bersama di gateway. Adaptor produksi menggunakan alamat dari Vercel jika tersedia dan valid. Alamat lain berbagi kelompok `unknown`.
 
-Import `4jeeh/Resep-Anak-Kos` in Vercel, add `GEMINI_API_KEY` as a server-side Secret under **Settings > Environment Variables**, and deploy. `vercel.json` routes `/api/chef` to the serverless function and serves the React SPA.
+Vite menjalankan adaptor lokal. Untuk hosting dengan API, sertakan fungsi di `api/chef.js` dan konfigurasi rahasia pada server. Dockerfile membangun situs statis Nginx di port 8080 dengan jawaban lokal. Jalur tersebut tidak menjalankan fungsi Gemini.
 
-### Load Testing (`k6`)
+## Pengujian
 
-A `k6` script (`k6-test.js`) is included for load, stress, and spike testing (`p(99) < 250ms`, error rate `< 1%`). Update the target URL inside `k6-test.js` to point at your local `npm run preview` instance before running `k6 run k6-test.js`.
-
-## Project Structure
-
-```text
-Resep-Anak-Kos/
-├── api/
-│   └── chef.js                      # Serverless gateway (Gemini 2.5 Flash, rate limit, fallback)
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   ├── common/
-│   │   │   ├── Header.jsx           # Region switcher, language toggle, timer trigger
-│   │   │   ├── TabNav.jsx           # Tab navigation bar
-│   │   │   └── Footer.jsx           # Privacy and regional status footer
-│   │   ├── tabs/
-│   │   │   ├── MenuDarurat.jsx      # 115-recipe catalog and custom recipe form
-│   │   │   ├── GachaSaldo.jsx       # Budget slider with dual-solution output
-│   │   │   └── DukunDapur.jsx       # Regionally grounded AI chat interface
-│   │   └── modals/
-│   │       ├── RegionModal.jsx      # Native <dialog> regional selector
-│   │       ├── CookingTimer.jsx     # 3-minute cooking timer modal
-│   │       └── ApiKeyModal.jsx      # Optional BYOK Gemini API key dialog
-│   ├── data/
-│   │   ├── regionalData.json        # 9 regional price benchmarks and meal tiers
-│   │   └── defaultRecipes.json      # 115 curated bilingual survival recipes
-│   ├── hooks/
-│   │   ├── useRegionCookie.js       # Cookie and localStorage persistence
-│   │   ├── useChefChat.js           # /api/chef client hook with offline fallback
-│   │   └── useAudioTimer.js         # Web Audio timer hook
-│   ├── utils/
-│   │   └── rateLimiter.js           # IP rate limiter and offline response builder
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── .env.example                     # Server-side GEMINI_API_KEY template
-├── Dockerfile                       # Multi-stage Node 20 + Nginx build (port 8080)
-├── nginx.conf                       # Nginx SPA configuration
-├── k6-test.js                       # Load, stress, and spike test script
-├── vercel.json                      # Vercel serverless and SPA routing config
-├── vite.config.js                   # Vite config with local /api/chef adapter
-├── package.json
-├── LICENSE                          # MIT License
-└── README.md
+```powershell
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+npm.cmd run test:smoke
 ```
 
-## License
+ESLint gagal jika ada peringatan. Tes Node memeriksa batas harga seluruh daerah, dua bahasa, kompatibilitas data, timer, adaptor HTTP, kuota dan kegagalan penyedia. Tes browser membutuhkan Google Chrome lokal. Untuk Chromium bawaan Playwright, jalankan `npx.cmd playwright install chromium` lalu set `$env:CHROME_CHANNEL='chromium'`.
 
-Released under the [MIT License](LICENSE).
+Smoke test membuka pratinjau produksi sementara, memeriksa lebar layar 320 hingga 1440 px, fokus keyboard, alur utama, konsol, audit otomatis axe dan pemuatan ulang saat luring. Jawaban penyedia disimulasikan agar tes tidak memerlukan kunci. Pemeriksaan visual dan uji pembaca layar tetap berguna. Skrip k6 opsional menguji beranda lokal pada port 4173 melalui `k6 run k6-test.js`.
+
+## Lisensi
+
+Kode menggunakan [MIT](LICENSE). Font Nunito, Caveat, DynaPuff dan Patrick Hand disajikan dari [public/fonts](public/fonts) bersama berkas lisensi masing-masing. Ikon menggunakan Lucide. Ilustrasi mangkuk mi berasal dari SVG proyek.
